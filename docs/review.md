@@ -6,6 +6,8 @@ A four-second edit has two shots. The slide says to change shots at the crest of
 
 ![Designer showing the original 12 pt caption and the gap at frame 48](../assets/review.png)
 
+**[Download the complete example](https://github.com/pcchbdhwu/designer/releases/download/v0.1.0/designer-review-v0.1.0.zip)** and open `index.html` after extraction. This [preview](https://github.com/pcchbdhwu/designer/releases/tag/v0.1.0) includes both editable slides, cut lists and results.
+
 ## Reproduce the findings
 
 From the repository root, use Python 3.10+ with a new output directory.

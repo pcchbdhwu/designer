@@ -6,6 +6,8 @@
 
 **Designer is an AI design skill for Antigravity and Codex.** Compare UI layouts, plan a poster, review a slide deck or catch a missing frame in an edit. Each medium has its own workflow and checks.
 
+**[Download the offline demo](https://github.com/pcchbdhwu/designer/releases/download/v0.1.0/designer-review-v0.1.0.zip)** (ZIP, 71 KiB). Extract the folder and open `index.html`. No account or installation required.
+
 I built `/designer` around questions I kept asking in reviews. Can you still read both waveforms at 1024 px? Did a cut move by one frame? Which text on this slide is too small?
 
 ## Try a design review
@@ -27,7 +29,7 @@ Open **`review/index.html`** in a browser. The example runs offline with Python 
 | [PPTX font size checker](scripts/gate_pptx_font_floor.py) | A 12 pt caption falls below the 14 pt minimum. | The caption is 18 pt. The smallest remaining text is 16 pt. |
 | [Video timeline validator](scripts/video_gate.py) | The second shot starts at 49 and skips frame 48. | Both shots cover all 96 frames at 24 fps. |
 
-[Reproduce both failures](docs/review.md) · [Review the tests](tests/test_review.py) · [Browse releases](https://github.com/pcchbdhwu/designer/releases)
+[Reproduce both failures](docs/review.md) · [Review the tests](tests/test_review.py) · [v0.1.0 preview](https://github.com/pcchbdhwu/designer/releases/tag/v0.1.0) · [Checksums](https://github.com/pcchbdhwu/designer/releases/download/v0.1.0/SHA256SUMS.txt)
 
 ## Install the agent skill
 
@@ -45,7 +47,7 @@ For **Codex**, use this command instead.
 npx skills add pcchbdhwu/designer --agent codex --skill designer --copy
 ```
 
-Have a local `designer` already? Try a separate project. To inspect a fixed revision before installation, follow the [manual setup guide](README.en.md). The entry point is bilingual. The original Antigravity field notes and most detailed references are in Chinese.
+For manual setup, [download the v0.1.0 skill](https://github.com/pcchbdhwu/designer/releases/download/v0.1.0/designer-v0.1.0.zip) and follow the [quickstart](README.en.md). Keep any existing `designer` installation in a separate project. The entry point is bilingual. The original Antigravity field notes and most detailed references are in Chinese.
 
 ## UI and web design
 
@@ -80,7 +82,7 @@ The [selector](scripts/select_recipe.py) produces design briefs. The [renderer](
 
 ## Maintaining Designer
 
-The [test suite](tests) covers routing, the slide and timeline checks, and the [26 visual rules](scripts/craft_rules.py). For a layout issue, include the smallest example and the viewport where it fails. Please remove private material and machine paths first.
+The [test suite](tests) covers routing, the slide and timeline checks, and the [26 visual rules](scripts/craft_rules.py). When you [report a layout issue](https://github.com/pcchbdhwu/designer/issues/new?template=bug.yml), include the smallest example and the viewport where it fails. Please remove private material and machine paths first.
 
 ```sh
 python -B -m unittest discover -s tests -p "test_*.py" -v

@@ -4,14 +4,16 @@
 
 ## Choose a setup
 
-**Just try it.** Clone the repository, then run the offline examples below. No agent account is required.
+**Try the review without installing anything.** [Download the sample](https://github.com/pcchbdhwu/designer/releases/download/v0.1.0/designer-review-v0.1.0.zip), extract the folder and open `index.html`. [Verify the ZIP](https://github.com/pcchbdhwu/designer/releases/download/v0.1.0/SHA256SUMS.txt) if needed.
+
+**Run the checks yourself.** Clone the repository, then run the offline examples below. No agent account is required.
 
 ```sh
 git clone https://github.com/pcchbdhwu/designer.git
 cd designer
 ```
 
-**Review a specific snapshot.** Choose a [release](https://github.com/pcchbdhwu/designer/releases) and check its full commit ID against the revision you intended to use. You can review its source in a separate checkout before making it available to an agent. Keep the entire directory named `designer` under your host's project skill directory. Do not replace a local skill of the same name.
+**Review a specific snapshot.** The [v0.1.0 preview](https://github.com/pcchbdhwu/designer/releases/tag/v0.1.0) points to [commit 2addf3c](https://github.com/pcchbdhwu/designer/commit/2addf3cb853aae34ac1f6e6fcffa5d69a2197d6f). The [skill archive](https://github.com/pcchbdhwu/designer/releases/download/v0.1.0/designer-v0.1.0.zip) extracts into a `designer` folder. You can review its source in a separate checkout before making it available to an agent. Keep the entire directory named `designer` under your host's project skill directory. Do not replace a local skill of the same name.
 
 **Use Skills CLI.** In a fresh project, inspect the public entry first. The next command copies the skill for Antigravity. To target Codex, substitute `--agent codex`. The CLI reads a remote source and has its own [installation statistics](https://www.skills.sh/docs/faq).
 

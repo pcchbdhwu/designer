@@ -1,12 +1,14 @@
 # Designer · 设计技能
 
-[English](README.md) · [Skills.sh](https://www.skills.sh/pcchbdhwu/designer/designer) · [SKILL.md](SKILL.md) · [样张](docs/gallery.md) · [下载](https://github.com/pcchbdhwu/designer/archive/refs/heads/main.zip) · [MIT](LICENSE)
+[English](README.md) · [Skills.sh](https://www.skills.sh/pcchbdhwu/designer/designer) · [SKILL.md](SKILL.md) · [样张](docs/gallery.md) · [技能包](https://github.com/pcchbdhwu/designer/releases/download/v0.1.0/designer-v0.1.0.zip) · [MIT](LICENSE)
 
 [![Designer 的星盘封面，使用展陈网页工作流中的程序化图形绘制](assets/designer.png)](docs/gallery.md)
 
 **Designer is an AI design skill for Antigravity and Codex.** Compare layouts for UI, web, poster and presentation design, then check the result in its intended medium.
 
 这是我在 Antigravity 里日常使用的 `/designer` 的公开预览版。它帮 Agent 拆解参考图、比较两种构图，并把“好看一点”变成可以验收的要求。
+
+**[下载离线交互示例](https://github.com/pcchbdhwu/designer/releases/download/v0.1.0/designer-review-v0.1.0.zip)**（ZIP，71 KiB）。完整解压后打开 `index.html` 就能查看两版幻灯片和时间轴，无需安装 Python。[版本说明](https://github.com/pcchbdhwu/designer/releases/tag/v0.1.0) · [校验值](https://github.com/pcchbdhwu/designer/releases/download/v0.1.0/SHA256SUMS.txt)
 
 > 做一张摄影展海报。把人物放在圆框里，要有冲出画面的感觉。展期必须一眼就能看清。
 

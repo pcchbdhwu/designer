@@ -15,6 +15,8 @@
 
 ## Run and verify
 
+- [v0.1.0 preview](https://github.com/pcchbdhwu/designer/releases/tag/v0.1.0) — the skill package, an offline review, and SHA-256 checksums.
+- [Published test run](https://github.com/pcchbdhwu/designer/actions/runs/49135847851) — Python 3.10 and 3.13 for the tagged preview.
 - [Selector](https://github.com/pcchbdhwu/designer/blob/main/scripts/select_recipe.py) — DESIGN_BRIEF.v2 for app-ui, poster, web-stage, deck, wechat, video-edit or curate.
 - [Python 3.10+ demo](https://github.com/pcchbdhwu/designer/blob/main/examples/preview.py) — seven briefs and four local HTML studies using sample data. Full briefs can contain local paths.
 - [Tool requirements](https://github.com/pcchbdhwu/designer/blob/main/docs/tools.md) — browser geometry, poster, PPTX and timeline checks. Actual assets and host support are needed for a full review.
