@@ -2204,7 +2204,8 @@ main#result-stage {{
   font-size: calc(27 * var(--u));
   line-height: 1.45;
   color: {fg_sub};
-  max-width: 24ch;
+  max-width: 16em;
+  text-wrap: balance;
 }}
 .slide-visual {{
   position: relative;

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Cut on the crest · Designer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#162034;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1170px;margin:auto;padding:0 36px 22px}.masthead,header,footer,.choices,.meta{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.masthead{padding:20px 0 13px;border-bottom:1px solid #c8caca}.name{font:italic bold 29px/1 Georgia,serif;letter-spacing:-1.6px}
+.masthead small,.meta,legend{font-weight:650;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+header{padding:30px 0 23px}h1{font:normal clamp(27px,4.5vw,54px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0;text-wrap:balance}
+fieldset{min-width:0;margin:0;padding:0;border:0}legend,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.choices{gap:0;flex-shrink:0;border:1px solid #192e42;padding:3px;border-radius:5px}
+label{padding:8px 19px;cursor:pointer;border-radius:3px;font-weight:600}
+#before:checked~header [for=before],#after:checked~header [for=after]{background:#172a43;color:white}
+#before:focus-visible~header [for=before],#after:focus-visible~header [for=after],a:focus-visible{outline:3px solid #145a99;outline-offset:5px}
+#after:checked~.view .old,#before:checked~.view .new{display:none}
+.view{display:grid;grid-template-columns:minmax(0,2fr) minmax(252px,.94fr);gap:clamp(22px,3.3vw,45px);align-items:start}
+figure{margin:0;min-width:0}.slide{display:block;background:#102035;color:#f9f4e7;max-width:100%;width:100%;font-family:Arial,sans-serif;fill:currentColor}
+figcaption{color:#4c5967;margin:11px 0 19px;font-size:14px}.meta{flex-wrap:wrap;gap:5px}.bad{color:#a03119}.ok{color:#17664d}
+h2{font-size:24px;letter-spacing:-.045em;line-height:1.25;margin:7px 0}p{margin:0 0 10px}a{color:#194a6a;text-underline-offset:4px}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;line-height:1.8}.links a{display:inline-block}
+.case{border-top:1px solid #899299;padding:14px 0 19px}.detail{font-size:15px;line-height:1.52;color:#394657}
+.timeline{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font:15px/2.55 ui-monospace,monospace;text-align:center}
+.timeline span{background:#c5e0d9;color:#163c40}.timeline span:nth-child(n+4){background:#bacee6}
+#before:checked~.view .timeline .gap{outline:2px dashed #9a3620;outline-offset:-2px;background:#f6f4ee;color:#9a3620}
+#after:checked~.view .timeline .gap{background:#274f78;color:#fff}
+footer{margin-top:26px;padding:15px 0 0;border-top:1px solid #b9bdbd;color:#43515d;font-size:14px}
+@media(max-width:825px){.view{grid-template-columns:1fr;gap:24px}aside{display:grid;grid-template-columns:1fr 1fr;gap:21px}main{padding:0 25px 22px}.masthead small{letter-spacing:.03em}header{padding:24px 0 18px}}
+@media(max-width:610px){main{padding:0 17px 16px}header,footer{flex-wrap:wrap;gap:12px}.choices{width:100%}label{width:50%;text-align:center}aside{display:block}.name{font-size:26px}.masthead small{font-size:11px}h1{font-size:clamp(25px,7vw,37px)}.masthead{gap:8px}footer{margin-top:8px}h2{font-size:22px}.links{gap:14px}}
+</style>
+</head>
+<body>
+<main>
+<div class="masthead"><span class="name">Designer</span><small>Slide &amp; video review</small></div>
+<fieldset>
+<legend>Review state</legend>
+<input class="sr" type="radio" name="state" id="before" checked>
+<input class="sr" type="radio" name="state" id="after">
+<header><h1>What happened at frame 48?</h1><div class="choices"><label for="before">Before</label><label for="after">After</label></div></header>
+<div class="view">
+<figure>
+<svg class="slide" role="img" aria-labelledby="title note" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+<title id="title">Cut on the crest</title><desc id="note">$caption The orange line marks frame 48.</desc>
+<text x="54" y="51" fill="#8cd3c9" font-size="16" font-weight="bold">MOTION STUDIES</text>
+<text x="906" y="51" fill="#b9cadb" text-anchor="end" font-size="16">$fps fps　 /　 $frames frames</text>
+<path stroke="#4d6475" d="M54 76H906 M54 469H906"/>
+<text x="50" y="168" font-family="Georgia,serif" font-size="74" font-style="italic">Cut on the crest</text>
+<text class="old" fill="#b9cadb" x="55" y="225" font-size="$pt">$caption</text>
+<text class="new" fill="#b9cadb" x="55" y="227" font-size="$pt_after">$caption</text>
+<g stroke-width="1.45">$curves</g>
+<path stroke="#fc805b" stroke-width="1.5" d="M480 254V469"/><circle cx="480" cy="266" fill="#fc805b" r="6"/>
+<text fill="#fc805b" x="497" y="270" font-size="17" font-weight="bold">Frame 48</text>
+<g font-size="16"><text x="54" y="500">0 s</text><text x="468" y="500">2 s</text><text x="882" y="500">4 s</text></g>
+</svg>
+<figcaption>This sketch uses the PPTX curves and caption. Open the slide to check the exact layout.</figcaption>
+<div class="timeline" aria-label="Seven frames around the cut"><span>45</span><span>46</span><span>47</span><span class="gap">48</span><span>49</span><span>50</span><span>51</span></div>
+</figure>
+<aside>
+<section class="case">
+<div class="meta">PPTX typography <span class="bad old">Needs work</span><span class="ok new">Pass</span></div>
+<h2 class="old">$pt pt is too small</h2><h2 class="new">Caption raised to $pt_after pt</h2>
+<p class="detail old">The caption falls below the 14 pt minimum. The checker treats text of eight or more characters as body copy and expects at least 16 pt.</p>
+<p class="detail new">Only the caption size changed. The smallest text left on the slide is 16 pt. Check the fit on your screen.</p>
+<div class="links"><a class="old" href="before.pptx">Open original slide</a><a class="new" href="after.pptx">Open revised slide</a></div>
+</section>
+<section class="case">
+<div class="meta">Timeline <span class="bad old">Gap</span><span class="ok new">Pass</span></div>
+<h2 class="old">One frame is missing</h2><h2 class="new">The shots meet at $after_start</h2>
+<p class="detail old">The first shot covers frames 0–47. Shot two starts at frame $before_start, leaving frame 48 empty for about 42 milliseconds.</p>
+<p class="detail new">Shot two starts at frame $after_start. Both shots now cover all $frames frames at $fps fps, with no gap or overlap.</p>
+<div class="links"><a class="old" href="before.json">Inspect original cut</a><a class="new" href="after.json">Inspect revised cut</a></div>
+</section>
+</aside>
+</div>
+</fieldset>
+<footer><span>Local example · The edit uses a timing specification. No video was rendered.</span><a href="results.json">View the check results</a></footer>
+</main>
+</body>
+</html>
