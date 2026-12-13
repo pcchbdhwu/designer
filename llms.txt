@@ -1,0 +1,15 @@
+# Designer
+
+> Public draft of pcchbdhwu's Antigravity /designer skill for cross-media visual design, reference analysis, layout comparison and delivery checks.
+
+## Start here
+
+- [SKILL.md](SKILL.md) — workflow and routing in Chinese.
+- [English overview](README.en.md) — demo and limits.
+- [Seven example briefs](examples/preview.py) — run from the repo root with Python 3.10+ and a fresh output directory.
+- [Selector](scripts/select_recipe.py) — DESIGN_BRIEF.v2 for app-ui, poster, web-stage, deck, wechat, video-edit or curate.
+- [Craft pipeline](craft/art_pipeline.py) — local HTML studies for app-ui, web-stage, deck and wechat.
+- [Verification](docs/tools.md) — optional dependencies, commands and limitations.
+- [Tests](tests/test_designer_skill.py) — independent local checks for the public draft.
+
+Do not infer an installed plugin, access to a personal library, or a completed visual review from a generated brief.

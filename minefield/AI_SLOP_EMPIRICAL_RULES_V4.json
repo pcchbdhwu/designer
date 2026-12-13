@@ -1,0 +1,804 @@
+{
+  "schema_version": "AI_SLOP_EMPIRICAL_RULES.v4",
+  "target_gate": "/designer/scripts/gate_craft_v3.py",
+  "generated_at_utc": "2026-12-06",
+  "gate_contract": "CRAFT_TELEMETRY_GATE.v4",
+  "evaluation_protocol": {
+    "telemetry_fields_expected": [
+      "borderedBoxes",
+      "roundedCards",
+      "topBorderRadii",
+      "pillBadges",
+      "gradientBgs",
+      "purpleBlueGradients",
+      "shadowBoxes",
+      "smallMutedTexts",
+      "threeOrFourEqualGrids",
+      "hasBigTitlePlusSub",
+      "canvasCount",
+      "webglCanvasCount",
+      "perspective3DNodes",
+      "isPureFlat2D",
+      "hasSlashDoubleHeader",
+      "hasEmojiDecor",
+      "hasAiBuzzwords",
+      "primaryFont",
+      "bodyBg",
+      "topSurfaceColors",
+      "visibleText",
+      "maxHeadingPx",
+      "primaryBodyPx",
+      "scalePolarity",
+      "svgPrimitives"
+    ],
+    "palette_fields_expected": [
+      "dominant_bg_hex",
+      "dominant_bg_oklch",
+      "accent_hex",
+      "accent_oklch"
+    ],
+    "oklch_conversion": "OKLab 矩阵系数取自 Björn Ottosson 2020；sRGB → linear 2.4 gamma；H 为 degrees(atan2(b,a)) mod 360",
+    "severity_semantics": {
+      "VETO": "一票否决，强制返工清零",
+      "HARD_FAIL": "扣分并要求修复，未修复不得交付"
+    },
+    "wire_instructions": "在 gate_craft_v3.py 的 evaluate_craft_viewport() 中，对每条 rule 读取 oklch_or_dom_predicate.executable_expr，以 dict(vp_audit, bg_oklch=..., accent_oklch=..., ...) 求值；VETO 命中即 append violation code = rule.id。"
+  },
+  "rules": [
+    {
+      "id": "SLOP_V4_GEN1_TAILWIND_BLUE_SAAS_BENTO",
+      "name": "默认 Tailwind 蓝 SaaS Bento 综合征 / Default Tailwind-Blue SaaS Bento",
+      "generation": "GEN1",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {
+          "accent_L": [
+            0.45,
+            0.78
+          ],
+          "accent_C": [
+            0.08,
+            0.22
+          ],
+          "accent_H": [
+            240,
+            275
+          ]
+        },
+        "dom_metrics": {
+          "purpleBlueGradients_min": 1,
+          "gradientBgs_min": 3
+        },
+        "copy_regex": "(?i)\\b(tailwind|shadcn|next\\.js)\\b",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(accent_oklch[1] >= 0.08 and accent_oklch[1] <= 0.22 and 240 <= accent_oklch[2] <= 275 and accent_oklch[0] >= 0.45) and (purpleBlueGradients >= 1 or gradientBgs >= 3)"
+      },
+      "why_toxic_in_ai_combinations": "单一钴蓝在 p3re.jp 手里是满版极性硬切的构成主义主色；被 LLM 与圆角卡片、渐变底、灰副标题同帧激活后，它退化为『无需思考的默认按钮色』，整页失去色彩决断。",
+      "human_counter_pattern": "p3re.jp（CUR5-024）：满版电光钴蓝 #0C36B8/OKLCH(0.4108,0.2071,264.3) 作 80% 底色，零渐变零羽化，斜切导航 + 0ms 极性反转；或 Vercel Geist R35-B-F3-01：全页零蓝色，只在焦点环与计数点用单一 #0B3FD6。"
+    },
+    {
+      "id": "SLOP_V4_GEN1_NEON_PURPLE_INDIGO_GLOW",
+      "name": "霓虹紫靛发光玻璃 / Neon Purple-Indigo Glow Glass",
+      "generation": "GEN1",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "VETO",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {
+          "accent_H": [
+            265,
+            320
+          ],
+          "accent_C_min": 0.05
+        },
+        "dom_metrics": {
+          "purpleBlueGradients_min": 1,
+          "shadowBoxes_min": 6
+        },
+        "copy_regex": "(?i)(glow|glassmorphism|backdrop-blur|aurora|mesh-gradient)",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(265 <= accent_oklch[2] <= 320 and accent_oklch[1] >= 0.05) and (purpleBlueGradients >= 1 or shadowBoxes >= 6)"
+      },
+      "why_toxic_in_ai_combinations": "紫靛 + 外发光是 LLM 对『未来感』最廉价的 token 级代理；真实工作室的紫只出现在有折射/焦散物理依据的材质里，从不用作发光装饰。",
+      "human_counter_pattern": "monster-siren.hypergryph.com（CUR5-021）：全出血唱片空间舞台 + 底部微音频可视化，零发光零紫；或 DESIGN_GRAMMAR_CORE 法则 3『极致纯粹暗场暴击』：#090B10 + ≥60% 留白 + 单一激光蓝点睛。"
+    },
+    {
+      "id": "SLOP_V4_GEN1_THREE_FOUR_EQUAL_CARD_GRID",
+      "name": "三/四等分卡片网格 / 3-or-4 Equal Card Grid",
+      "generation": "GEN1",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "threeOrFourEqualGrids_min": 1,
+          "roundedCards_min": 4
+        },
+        "copy_regex": "^\\s*(0[1-4])\\s*[\\.、]",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(threeOrFourEqualGrids >= 1) and (roundedCards >= 4 or borderedBoxes >= 6)"
+      },
+      "why_toxic_in_ai_combinations": "等分网格本身是 Swiss 栅格的合法结果；被 AI 与『01/02/03 编号 + 灰说明 + 圆角 12px』同时激活后，它变成信息无主次的默认容器，读者无法判断哪一格是主张。",
+      "human_counter_pattern": "Vercel Geist R35-B-F3-01：无边框侧栏 + 感知色阶，零等分卡片；monster-siren：极简边栏索引替代卡片墙；DESIGN_GRAMMAR_CORE 算子 1『一页一重点 + 字阶极差 ≥3× 而非加框』。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_PUTTY_BEIGE_EDITORIAL_SYNDROME",
+      "name": "腻子米伪编辑风综合征 / Putty-Beige Pseudo-Editorial Syndrome",
+      "generation": "GEN2",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "VETO",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {
+          "bg_L": [
+            0.92,
+            0.985
+          ],
+          "bg_C": [
+            0.008,
+            0.045
+          ],
+          "bg_H": [
+            55,
+            110
+          ]
+        },
+        "dom_metrics": {
+          "borderedBoxes_min": 6,
+          "hasBigTitlePlusSub": true
+        },
+        "copy_regex": "(?i)\\b(serif|Songti|宋体|Noto Serif|Source Han Serif)\\b",
+        "co_occurrence_min_signals": 3,
+        "executable_expr": "(0.92 <= bg_oklch[0] <= 0.985 and 0.008 <= bg_oklch[1] <= 0.045 and 55 <= bg_oklch[2] <= 110) and (borderedBoxes >= 6 or hasBigTitlePlusSub)"
+      },
+      "why_toxic_in_ai_combinations": "Economist / FT 的暖纸色成立是因为它承载真实轮转新闻纸纤维、6 栏咬合与高熵真实数据；AI 只取『暖米 + 1px 细线 + 宋体两句诗』三件套作为视觉作者身份的廉价代用品，纸感归零、信息熵归零。",
+      "human_counter_pattern": "DESIGN_GRAMMAR_CORE 进化法则 1（BROADSHEET_GOLD_01）：铂银棉浆 #F1F3F5 OKLCH(0.9632,0.0034,247.9) 冷色相 + 真 6 栏咬合 + 主体景深穿插 8.81%；或 15A/15B 跨媒介写实反差页。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_BRICK_RED_ON_PUTTY_HIGHLIGHT",
+      "name": "腻子米 × 砖红/绯红点睛组合 / Brick-Red-on-Putty Highlight Pair",
+      "generation": "GEN2",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "VETO",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {
+          "bg_L": [
+            0.92,
+            0.985
+          ],
+          "bg_C": [
+            0.008,
+            0.045
+          ],
+          "bg_H": [
+            55,
+            110
+          ],
+          "accent_H": [
+            15,
+            42
+          ],
+          "accent_C_min": 0.05
+        },
+        "dom_metrics": {
+          "borderedBoxes_min": 6
+        },
+        "copy_regex": "(?i)\\b(印章|朱红|砖红|brick|crimson|vermilion)\\b",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(0.92 <= bg_oklch[0] <= 0.985 and 0.008 <= bg_oklch[1] <= 0.045 and 55 <= bg_oklch[2] <= 110) and (15 <= accent_oklch[2] <= 42 and accent_oklch[1] >= 0.05) and borderedBoxes >= 4"
+      },
+      "why_toxic_in_ai_combinations": "『米底 + 朱红』在东方书籍装帧里是成立的（宣纸 + 印泥），但人类用它时红色面积 <1.5% 且由真实印刷网点承载；AI 把它放大成按钮、主标题下划线与 KPI 数字，红色从印泥退化为警告色。",
+      "human_counter_pattern": "DESIGN_GRAMMAR_CORE 算子 1：克制印泥点睛严格 <1.5%；或 p3re.jp 的朱红只出现在 0ms 极性硬切的刀锋边缘；或 HC-05 暗红木刻 #9A3B36 × 暖灰宣纸 #E8E6E3 的低饱和构成主义。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_SONGTI_POETIC_TWO_LINE_SLOGAN",
+      "name": "宋体两句诗化口号 / Songti Two-Line Poetic Slogan",
+      "generation": "GEN2",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "hasBigTitlePlusSub": true,
+          "maxHeadingPx_min": 40
+        },
+        "copy_regex": "[\\u4e00-\\u9fff]{4,10}[，,]\\s*[\\u4e00-\\u9fff]{4,12}[。.]",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(hasBigTitlePlusSub is True) and (re.search(r'[一-鿿]{4,10}[，,]\\s*[一-鿿]{4,12}[。.]', visibleText) is not None) and (maxHeadingPx >= 40)"
+      },
+      "why_toxic_in_ai_combinations": "两句对仗文案在人类手里是品牌主宣言（≤4 词 + 真实产品张力）；AI 把它与宋体、米底、1px 盒同时激活后，诗句变成『无信息量的文学伪装』，读者读完不知道产品做什么。",
+      "human_counter_pattern": "DESIGN_GRAMMAR_CORE HC-04：≤4 词核心定位 + 非对称粗体字标；G-23 反隐喻说明书铁律：只标纯粹数据事实（如『135 条/时 → 33 条/时 −75.6%』）。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_HAIRLINE_1PX_BOX_GRID",
+      "name": "1px 发丝盒格泛滥 / 1px Hairline Box Sprawl",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "borderedBoxes_min": 6,
+          "borderedBoxes_veto": 24
+        },
+        "copy_regex": "(?i)border:\\s*1px\\s+solid",
+        "co_occurrence_min_signals": 1,
+        "executable_expr": "(borderedBoxes >= 6 and roundedCards >= 4) or (borderedBoxes >= 24)"
+      },
+      "why_toxic_in_ai_combinations": "Vercel Geist 的 1px 发丝线成立是因为全页只有 ≤2 处语义必需分隔、其余靠感知色阶分层；AI 把它复制成 16 个盒子后，线从『层级提示』变成『噪音网格』，主次彻底消失。",
+      "human_counter_pattern": "Vercel Geist R35-B-F3-01：无边框侧栏 + P3 感知色阶（#FAFAFA/#F4F4F5/#E4E4E7）+ 全页 hairline ≤2 处；或 p3re.jp 用 clip-path 刀锋替代所有分隔线。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_KPI_STRIP_3_4_EQUAL",
+      "name": "三/四格等宽 KPI 条 / 3-or-4 Equal KPI Strip",
+      "generation": "GEN2",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "threeOrFourEqualGrids_min": 1,
+          "kpi_number_font_px_max": 34
+        },
+        "copy_regex": "\\b\\d[\\d,]{2,}\\b",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(threeOrFourEqualGrids >= 1) and (len(re.findall(r'\\b\\d[\\d,]{2,}\\b', visibleText)) >= 3)"
+      },
+      "why_toxic_in_ai_combinations": "KPI 条在 pitch deck 里成立是因为它承载真实单位经济（ARR / LTV:CAC / 毛利）；AI 填的是『80 城市 / 1160 景区 / 3240 餐厅』这类自证库存数，既无对比也无结论。",
+      "human_counter_pattern": "DESIGN_GRAMMAR_CORE 算子 4：OP-08 Nuvine 75% 里程碑曲线 + 25% 单位经济侧栏；或 G-21 决断反差双巨数（#090B10 纯黑曜石双巨数硬切）。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_MURKY_NAVY_CENTERED_TOTEM",
+      "name": "泥泞深蓝居中图腾综合征 / Murky Deep-Navy Centered Totem",
+      "generation": "GEN2",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck"
+      ],
+      "severity": "VETO",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {
+          "bg_L": [
+            0.16,
+            0.28
+          ],
+          "bg_C": [
+            0.03,
+            0.09
+          ],
+          "bg_H": [
+            245,
+            280
+          ]
+        },
+        "dom_metrics": {
+          "centered_totem": true,
+          "gradientBgs_min": 1,
+          "hasBigTitlePlusSub": true
+        },
+        "copy_regex": "(?i)\\b(ORRERY|STARFIELD|ASTROLABE|COSMOS|NEBULA)\\b",
+        "co_occurrence_min_signals": 3,
+        "executable_expr": "(0.16 <= bg_oklch[0] <= 0.28 and 0.03 <= bg_oklch[1] <= 0.09 and 245 <= bg_oklch[2] <= 280) and (hasBigTitlePlusSub is True or gradientBgs >= 1)"
+      },
+      "why_toxic_in_ai_combinations": "深蓝星空在人类手里是天文馆/游戏官网的物理夜空（有星等分布、曝光梯度、真实天体数据）；AI 复刻的『#081828 + 径向渐变 + 居中圆环』既不是纯黑也不是有色相的蓝，卡在 DESIGN_GRAMMAR_CORE G-21 明令封杀的灰暗夹生中间态。",
+      "human_counter_pattern": "DESIGN_GRAMMAR_CORE 法则 3：极致纯粹暗场 #090B10 OKLCH(0.1498,0.0113,267.7) + ≥60% 留白 + 纯白巨字 + 单一激光蓝；或 monster-siren 全出血唱片空间舞台（真实音频波形驱动）。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_SPACED_ALLCAPS_EN_EYEBROW",
+      "name": "字距拉开的全大写英文眉标 / Spaced ALL-CAPS English Eyebrow",
+      "generation": "GEN2",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "eyebrow_font_px_max": 13,
+          "eyebrow_letter_spacing_min": 0.18
+        },
+        "copy_regex": "\\b[A-Z][A-Z\\s·|/\\-]{8,}[A-Z]\\b",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(re.search(r'\\b[A-Z][A-Z\\s·|/\\-]{8,}[A-Z]\\b', visibleText) is not None) and (hasBigTitlePlusSub is True or letterSpacingEm >= 0.18)"
+      },
+      "why_toxic_in_ai_combinations": "全大写眉标在瑞士/构成主义排版里是真实的层级工具（配真实字体二进制与网格）；AI 用它纯粹因为『看起来像设计』，内容是无意义的英文词组（STARDUST LEVEL DESTRUCTION），属于 DESIGN_GRAMMAR_CORE G-01 零装饰英文红线。",
+      "human_counter_pattern": "p3re.jp：倾斜导航切片 + 超大字号极差，无眉标；Vercel Geist：13px 500 权重中文/英文导轨，letter-spacing −0.01em，零全大写。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_LEFT_SLOGAN_RIGHT_TILTED_MOCKUP",
+      "name": "左口号 + 右倾斜悬浮样机分屏 / Left-Slogan Right-Tilted-Mockup Split Hero",
+      "generation": "GEN2",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "split_ratio": [
+            0.35,
+            0.65
+          ],
+          "mockup_transform": "rotateY(-8deg..-18deg) or rotate(-3deg..-8deg)",
+          "shadowBoxes_min": 3
+        },
+        "copy_regex": "(?i)\\b(mockup|preview|dashboard-preview|placeholder)\\b",
+        "co_occurrence_min_signals": 3,
+        "executable_expr": "(hasBigTitlePlusSub is True) and (shadowBoxes >= 3) and (re.search(r'(?i)\\b(mockup|preview|placeholder)\\b', visibleText) is not None or heroSplitRatio is not None)"
+      },
+      "why_toxic_in_ai_combinations": "分屏 hero 在人类手里靠真实产品截图 + 真实透视遮挡 + 品牌字体建立可信度；AI 用 rotateY 假样机 + 无内容白卡替代，右半屏信息量为零却占据 50% 视觉权重。",
+      "human_counter_pattern": "monster-siren：全出血空间舞台 + 极简边栏索引（不分屏）；Vercel Geist：≥88% 媒体卡片 + 详情抽屉；DESIGN_GRAMMAR_CORE HC-01：主体前景景深穿插遮挡 ~8–10% 零白边。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_CHIP_SOUP_FILTER_PILL_WALL",
+      "name": "胶囊/筛选药丸墙 / Chip-Soup & Filter-Pill Wall",
+      "generation": "GEN2",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui"
+      ],
+      "severity": "VETO",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "pillBadges_min": 5,
+          "pillBadges_veto": 12,
+          "pill_wall_rows": 2
+        },
+        "copy_regex": "(?i)\\b(ALL|FILTER|PLATFORM|TOOLCHAIN|CATEGORY)\\b",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(pillBadges >= 5) or (pillBadges >= 12 and borderedBoxes >= 6)"
+      },
+      "why_toxic_in_ai_combinations": "药丸在 Material 3 里是单一分段控件的合法形态（≤5 项）；AI 把它铺成 19 个横向换行的多维筛选墙，把『分类学问题』伪装成『标签装饰问题』，用户无法扫描。",
+      "human_counter_pattern": "Google Material 3 / Vercel Geist / Godly：舞台上最多 1 个 segmented control（≤5 项）；多维 facet（Platform / Toolchain / Family）移入 ⌘K 命令面板、dropdown popover 或 220px 侧栏树 + 右对齐 tabular 计数。整条筛选区高度 ≤56px。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_PSEUDO_TELEMETRY_SLASH_HEADER",
+      "name": "伪遥测斜杠眉标 / Pseudo-Telemetry Slash Header",
+      "generation": "GEN2",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "slash_header_max": 0
+        },
+        "copy_regex": "(?:^|[\\s·|])0[1-9]\\s*/\\s*0?[2-9](?:$|[\\s·|])|//\\s*[A-Z]{2,}|\\b[A-Z]{2,}\\s*//\\s*[A-Z]{2,}",
+        "co_occurrence_min_signals": 1,
+        "executable_expr": "(re.search(r'(?:^|[\\s·|])0[1-9]\\s*/\\s*0?[2-9](?:$|[\\s·|])|//\\s*[A-Z]{2,}', visibleText) is not None) or (hasSlashDoubleHeader is True)"
+      },
+      "why_toxic_in_ai_combinations": "Foxglove / Endfield 的遥测眉标承载真实坐标、时间码与传感器读数；AI 版本只有排版骨架没有数据源，读者会本能地寻找不存在的信息。",
+      "human_counter_pattern": "Foxglove Studio R35-B-F2-01：真实 3D LiDAR 点云视口 + 6 路相机矩阵 + 无边框高密度遥测面板；Endfield 官网：#F4F4F2 / #141414 / #FFE600 高反差工业遥测 + 动画坐标刻度。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_UNTEXTURED_3D_PRIMITIVE",
+      "name": "无材质 3D 基元 / Untextured 3D Primitive Slop",
+      "generation": "GEN2",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck"
+      ],
+      "severity": "VETO",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "webglCanvasCount_min": 1,
+          "pbr_material_count_min": 1,
+          "lightmap_or_env_min": 1,
+          "perspective3DNodes_min": 2
+        },
+        "copy_regex": "(?i)\\b(three\\.js|webgl|canvas)\\b",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(webglCanvasCount >= 1) and (pbrMaterialCount == 0 or envMapCount == 0) and (perspective3DNodes < 2)"
+      },
+      "why_toxic_in_ai_combinations": "Three.js 在获奖工作室手里是自定义 GLSL + PBR + 物理交互世界；AI 版本只调用 MeshBasicMaterial / 线框材质，把『3D』当成免设计许可证，结果比 2D 更廉价。",
+      "human_counter_pattern": "webgl-creative-coding-studios 家族（11 件 5★）：自定义 GLSL 着色器 + 物理交互 + 惯性滚轴；或 DESIGN_GRAMMAR_CORE 15B：#0C1018 暗房 + 真实冷白侧光机械臂 + 拉丝黑钢实体 X 标。"
+    },
+    {
+      "id": "SLOP_V4_GEN2_FAKE_OSCILLOSCOPE_WAVEFORM",
+      "name": "假示波器/伪波形 / Fake Oscilloscope & Pseudo-Waveform",
+      "generation": "GEN2",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "svgPrimitives_min": 30,
+          "real_data_source": 0
+        },
+        "copy_regex": "(?i)\\b(Math\\.sin|requestAnimationFrame|waveform|oscilloscope)\\b",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(svgPrimitives >= 30) and (dataSourceVerified is False) and (re.search(r'(?i)waveform|oscilloscope', visibleText) is not None)"
+      },
+      "why_toxic_in_ai_combinations": "波形在 Foxglove / 音频官网里是真实采样的直接可视化；AI 用 Math.sin 造出的曲线拥有『科学外观』却无任何信息，被 DESIGN_GRAMMAR_CORE G-23 判定为把视觉隐喻嚼碎成装饰。",
+      "human_counter_pattern": "monster-siren：底部微音频可视化由 Web Audio 真实频谱驱动；Foxglove R35-B-F2-01：真实 LiDAR 点云 + 6 路相机矩阵。"
+    },
+    {
+      "id": "SLOP_V4_CSS_GRADIENT_BG_WASH",
+      "name": "CSS 渐变底色洗白 / CSS Gradient Background Wash",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "gradientBgs_min": 3,
+          "gradientBgs_veto": 12
+        },
+        "copy_regex": "(?i)linear-gradient|radial-gradient|conic-gradient",
+        "co_occurrence_min_signals": 1,
+        "executable_expr": "(gradientBgs >= 3) or (gradientBgs >= 12)"
+      },
+      "why_toxic_in_ai_combinations": "渐变在人类手里是极性硬切的过渡或真实光影的近似；AI 用 8 个渐变叠加代替材质思考，导致整页没有一处确定的色值，也就无法形成 DESIGN_GRAMMAR_CORE 要求的 80/15/5 决断。",
+      "human_counter_pattern": "DESIGN_GRAMMAR_CORE 法则 3：整页严格仅蓝白两色或 45/55 黑白硬切；Geist：纯色感知色阶 #FAFAFA→#E4E4E7，零渐变。"
+    },
+    {
+      "id": "SLOP_V4_BIG_TITLE_GRAY_SUBTITLE",
+      "name": "大标题 + 灰色副标题骨架 / Big Title + Gray Subtitle Skeleton",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "hasBigTitlePlusSub": true,
+          "subtitle_gray_L": [
+            0.55,
+            0.75
+          ]
+        },
+        "copy_regex": "[\\u4e00-\\u9fff]{6,}",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(hasBigTitlePlusSub is True) and (subtitleOklchL >= 0.55 and subtitleOklchL <= 0.75) and (scalePolarity < 3.0)"
+      },
+      "why_toxic_in_ai_combinations": "标题+副标题是最安全的排版骨架；被 AI 用作唯一骨架后，所有页面共享同一视觉熵，DESIGN_GRAMMAR_CORE 算子 1 要求的『字阶极差 ≥3× 而非加框』被降级为『大标题 + 灰解释』两档。",
+      "human_counter_pattern": "Vercel Geist：13px 导轨 + 16px 品牌字 + 媒体优先，零副标题；monster-siren：极简边栏索引 + 巨幅唱片视觉，零解释性灰字。"
+    },
+    {
+      "id": "SLOP_V4_SMALL_MUTED_TEXT_SPRAWL",
+      "name": "灰色小字蔓延 / Small Muted Text Sprawl",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "smallMutedTexts_min": 8,
+          "smallMutedTexts_veto": 20,
+          "min_cjk_body_px": 16
+        },
+        "copy_regex": "(?i)注[:：]|数据范围[:：]|统计周期[:：]|仅供参考",
+        "co_occurrence_min_signals": 1,
+        "executable_expr": "(smallMutedTexts >= 8) or (smallMutedTexts >= 20) or (primaryBodyPx < 16)"
+      },
+      "why_toxic_in_ai_combinations": "小字在人类排版里是脚注/口径说明；AI 把它当作『填充真实感』的道具（『数据来源：…』『注：…』），制造密字社论墙却无任何可核验口径。",
+      "human_counter_pattern": "DESIGN_GRAMMAR_CORE 算子 3：永久封杀偷渡脚注，需要说明的口径放入 Speaker Notes；中文正文 ≥16pt。"
+    },
+    {
+      "id": "SLOP_V4_PURE_FLAT_2D_NO_Z_DEPTH",
+      "name": "纯平面 2D 零纵深 / Pure Flat 2D Zero Z-Depth",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck"
+      ],
+      "severity": "VETO",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "z_layer_planes_min": 3,
+          "canvasCount_min": 1,
+          "perspective3DNodes_min": 2
+        },
+        "copy_regex": "(?i)\\b(parallax|translateZ|perspective)\\b",
+        "co_occurrence_min_signals": 1,
+        "executable_expr": "(isPureFlat2D is True) or (canvasCount == 0 and perspective3DNodes == 0 and zLayerPlanes < 3)"
+      },
+      "why_toxic_in_ai_combinations": "平面 2D 本身是 Swiss 平面设计的正当选择；问题在于 AI 在需要空间叙事的场景（品牌旗舰/沉浸叙事）仍然交付纯平面，用户得到的是『一张被拉长成网页的海报』。",
+      "human_counter_pattern": "monster-siren：z_bg 全出血舞台 + z_mid 中央物理实体 + z_fg 贴边 HUD 三层；p3re.jp：多平面 translateZ 视差 + 水波焦散；要求 z-layer ≥3 真实深度平面。"
+    },
+    {
+      "id": "SLOP_V4_FONT_FALLBACK_NO_LOCAL_WOFF2",
+      "name": "系统字体回退无本地 WOFF2 / OS-Font Fallback Without Local WOFF2",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "ADVISORY",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "local_woff2_count_min": 1,
+          "font_face_rules_min": 1
+        },
+        "copy_regex": "(?i)font-family:\\s*(-apple-system|system-ui|Arial|Segoe UI|PingFang SC|Microsoft YaHei)",
+        "co_occurrence_min_signals": 1,
+        "executable_expr": "(localWoff2Count == 0) or (re.search(r'(?i)(-apple-system|system-ui|Arial|Segoe UI|PingFang SC|Microsoft YaHei)', primaryFont) is not None)"
+      },
+      "why_toxic_in_ai_combinations": "真实设计系统的字体气质来自具体二进制（Geist / Satoshi / HarmonyOS Sans）；AI 只写 font-family 回退链，导致同一份代码在三端呈现三种字阶与三种行宽，字阶极差与 CJK 行宽控制全部失效。",
+      "human_counter_pattern": "强制本地 @font-face WOFF2 二进制：--font-sans: 'Geist','Satoshi','HarmonyOS Sans SC','PingFang SC','MiSans','Source Han Sans SC'；--font-mono: 'Geist Mono','JetBrains Mono'；CJK 行宽 13–22em，零负字距。"
+    },
+    {
+      "id": "SLOP_V4_BORDER_RADIUS_SOUP",
+      "name": "圆角半径汤 / Border-Radius Soup",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "distinct_radius_values_max": 2,
+          "roundedCards_min": 4
+        },
+        "copy_regex": "border-radius:\\s*\\d+px",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(len(topBorderRadii) > 2) and (roundedCards >= 4)"
+      },
+      "why_toxic_in_ai_combinations": "圆角在人类设计系统里只有 2–3 档 token（Geist: 6/8/12px）；AI 按组件逐个拍脑袋取半径，16 种半径让整页失去共同的曲率语言。",
+      "human_counter_pattern": "Vercel Geist：radius token 仅 6/8/12px 三档；p3re.jp：零圆角，全部 clip-path 刀锋；Geist 状态色只取 500/600 一档做 8px 状态点。"
+    },
+    {
+      "id": "SLOP_V4_EMOJI_DECOR_AND_AI_BUZZWORD_COPY",
+      "name": "Emoji 装饰与 AI 黑话文案 / Emoji Decor & AI Buzzword Copy",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "emoji_decor_max": 0,
+          "ai_buzzword_max": 0
+        },
+        "copy_regex": "赋能|抓手|闭环生态|全方位矩阵|破局之道|沉浸式体验|一站式|[\\U0001F300-\\U0001FAFF]",
+        "co_occurrence_min_signals": 1,
+        "executable_expr": "(hasEmojiDecor is True) or (hasAiBuzzwords is True) or (re.search(r'赋能|抓手|闭环生态|全方位矩阵|破局之道|沉浸式体验|一站式', visibleText) is not None) or (re.search(r'[🌀-🫿]', visibleText) is not None)"
+      },
+      "why_toxic_in_ai_combinations": "Emoji 与黑话在人类手里是极低频的修辞；AI 用它们填补『缺少真实用户语言』的空缺，结果是每一句都像产品发布稿。",
+      "human_counter_pattern": "DESIGN_GRAMMAR_CORE G-01 零装饰英文 + 算子 3 永久封杀偷渡脚注；文案只留锋利、纯粹的真实业务数据事实（G-23）。"
+    },
+    {
+      "id": "SLOP_V4_TITLE_BRACKET_TRACK_SLOP_COPY",
+      "name": "【赛道】方括号模板标题 / Bracketed-Track Template Title Slop",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "HARD_FAIL",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "h1_count_max": 1
+        },
+        "copy_regex": "^【[^】]{2,12}】|[\\u4e00-\\u9fff]+：[\\u4e00-\\u9fff]+｜|2026\\s*Qoder",
+        "co_occurrence_min_signals": 1,
+        "executable_expr": "(re.search(r'^【[^】]{2,12}】', h1Text) is not None) or (re.search(r'[一-鿿]+：[一-鿿]+｜', h1Text) is not None) or (re.search(r'2026\\s*Qoder', h1Text) is not None)"
+      },
+      "why_toxic_in_ai_combinations": "人类标题是一句可被引用的判断；AI 标题是『【赛道】产品名：一句卖点｜赛事名』的三段式模板，读者在 0.5 秒内得不到任何差异化信息。",
+      "human_counter_pattern": "HC-04 暗场宣言：≤4 词核心定位 + 非对称粗体字标；或 G-23：H1 直接写数据事实（『135 条/时 → 33 条/时』），零解释性副标题。"
+    },
+    {
+      "id": "SLOP_V4_ZERO_ASSET_SHADER_MATERIALITY",
+      "name": "零素材零着色器材质真空 / Zero-Asset Zero-Shader Materiality Vacuum",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "VETO",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {},
+        "dom_metrics": {
+          "photography_or_scan_count_min": 1,
+          "custom_shader_count_min": 1,
+          "gradientBgs_max": 2
+        },
+        "copy_regex": "(?i)\\b(unsplash|placeholder|via\\.placeholder|picsum)\\b",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(gradientBgs >= 1 and canvasCount == 0 and webglCanvasCount == 0) and (photographyCount == 0 and customShaderCount == 0)"
+      },
+      "why_toxic_in_ai_combinations": "材质是 5★ 与 3★ 的分水岭：5★ 家族全部建立在真实摄影、扫描、折射着色器或手绘原件之上；AI 用渐变与圆角卡替代材质，等于把作品的物理维度直接归零。",
+      "human_counter_pattern": "DESIGN_GRAMMAR_CORE 进化法则 6 跨媒介写实物理张力法：真实水下冰山摄影（15A）或 #0C1018 暗房机械臂 + 拉丝黑钢 X 标（15B）；或 5★ 家族 tactile-optical-physical-media（10 件）的液态玻璃折射/岩彩厚涂/孔版纸纹。"
+    },
+    {
+      "id": "SLOP_V4_CO_OCCURRENCE_TOXICITY_CLUSTER",
+      "name": "Gen-2 共现毒性簇（元规则）/ Gen-2 Co-Occurrence Toxicity Cluster (Meta-Rule)",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "VETO",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {
+          "putty_bg": {
+            "L": [
+              0.92,
+              0.985
+            ],
+            "C": [
+              0.008,
+              0.045
+            ],
+            "H": [
+              55,
+              110
+            ]
+          },
+          "murky_navy_bg": {
+            "L": [
+              0.16,
+              0.28
+            ],
+            "C": [
+              0.03,
+              0.09
+            ],
+            "H": [
+              245,
+              280
+            ]
+          }
+        },
+        "dom_metrics": {
+          "signals": [
+            "putty_or_murky_bg",
+            "borderedBoxes>=6",
+            "pillBadges>=5",
+            "smallMutedTexts>=8",
+            "hasBigTitlePlusSub",
+            "gradientBgs>=3",
+            "isPureFlat2D",
+            "primaryFont_is_os_stack",
+            "roundedCards>=4",
+            "threeOrFourEqualGrids>=1"
+          ]
+        },
+        "copy_regex": "[\\u4e00-\\u9fff]{4,10}[，,]\\s*[\\u4e00-\\u9fff]{4,12}[。.]",
+        "co_occurrence_min_signals": 4,
+        "executable_expr": "(sum([bool(0.92 <= bg_oklch[0] <= 0.985 and 0.008 <= bg_oklch[1] <= 0.045 and 55 <= bg_oklch[2] <= 110), bool(0.16 <= bg_oklch[0] <= 0.28 and 0.03 <= bg_oklch[1] <= 0.09 and 245 <= bg_oklch[2] <= 280), borderedBoxes >= 6, pillBadges >= 5, smallMutedTexts >= 8, hasBigTitlePlusSub is True, gradientBgs >= 3, isPureFlat2D is True, roundedCards >= 4, threeOrFourEqualGrids >= 1]) >= 4)"
+      },
+      "why_toxic_in_ai_combinations": "这正是『组合毒性原理』的形式化：单个基元在人类大师手里成立（Economist 的纸色、Geist 的 1px、Foxglove 的深色遥测），但 LLM 一旦同时激活 ≥4 项，它们互相提供虚假合法性，读者感知到的是『被精心设计过的平庸』。",
+      "human_counter_pattern": "任选一条极性路线并砍掉其余全部：① Palette A 暗房（#090B10 + 单一 #00D8FF）② Palette B P3R 极性（#0C36B8 满版 + 0ms 硬切）③ Palette C Geist 中性（#FAFAFA + 零边框 + ⌘K）④ Palette D Broadsheet（#F1F3F5 + 真 6 栏咬合）。"
+    },
+    {
+      "id": "SLOP_V4_SELF_INFECTED_WAVE1_ATTRACTOR",
+      "name": "Wave-1 自染：反 AI 提示词 → 暖米/深蓝吸引盆 / Wave-1 Self-Infection Attractor",
+      "generation": "CROSS_GEN",
+      "applicable_modes": [
+        "web-stage",
+        "app-ui",
+        "deck",
+        "wechat"
+      ],
+      "severity": "VETO",
+      "oklch_or_dom_predicate": {
+        "oklch_bounds": {
+          "putty_bg": {
+            "L": [
+              0.92,
+              0.985
+            ],
+            "C": [
+              0.008,
+              0.045
+            ],
+            "H": [
+              55,
+              110
+            ]
+          },
+          "murky_navy_bg": {
+            "L": [
+              0.16,
+              0.28
+            ],
+            "C": [
+              0.03,
+              0.09
+            ],
+            "H": [
+              245,
+              280
+            ]
+          }
+        },
+        "dom_metrics": {
+          "meta_prompt_copy_hits_max": 0,
+          "borderedBoxes_max": 5,
+          "pillBadges_max": 4
+        },
+        "copy_regex": "摒弃.{0,12}套路|零圆角|卡片墙|假英文眉标|入库锚点|首轮(?:直出|打样|标本)|保留维度|大字阶极差|高留白构图|共采锚点|画面校验|已落盘",
+        "co_occurrence_min_signals": 2,
+        "executable_expr": "(re.search(r'摒弃.{0,12}套路|零圆角|卡片墙|假英文眉标|入库锚点|保留维度|大字阶极差|高留白构图', visibleText) is not None) and ((0.92 <= bg_oklch[0] <= 0.985 and 0.008 <= bg_oklch[1] <= 0.045 and 55 <= bg_oklch[2] <= 110) or (0.16 <= bg_oklch[0] <= 0.28 and 0.03 <= bg_oklch[1] <= 0.09 and 245 <= bg_oklch[2] <= 280))"
+      },
+      "why_toxic_in_ai_combinations": "『反 AI 提示词』本身成为新的 AI 味来源：模型把被禁的符号替换为同簇的近邻符号（圆角卡→1px 盒、霓虹紫→砖红、卡片墙→KPI 条），而组合结构与信息熵完全未变。",
+      "human_counter_pattern": "改用可验证的物理判据而非符号禁令：① z-layer ≥3 真实深度平面 ② 本地 WOFF2 二进制 ③ 摄影/扫描/GLSL 至少 1 项真实材质 ④ 筛选区 ≤56px 单行 + ⌘K ⑤ 整页强调色 ≤1 且 C≥0.10 的色簇 ≤3。"
+    }
+  ]
+}

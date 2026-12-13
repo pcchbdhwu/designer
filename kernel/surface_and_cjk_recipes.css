@@ -1,0 +1,199 @@
+/* ==========================================================================
+   /designer Unified Surface, Hairline, Motion & Dual-Platform CJK CSS Kernel
+   Valid CSS only — zero slash-concatenated font-family strings!
+   ========================================================================== */
+
+:root {
+  /* Dual-platform CJK + Latin font stacks (Windows DirectWrite + macOS + Linux verified, zero Georgia/Times in UI) */
+  --font-sans-ui:
+    "Geist", "Satoshi", "HarmonyOS Sans SC", "PingFang SC", "MiSans",
+    "Source Han Sans SC", "Noto Sans SC", "Noto Sans CJK SC", "Segoe UI Variable Text",
+    "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-serif-editorial:
+    "Huiwen-MinchoGBK", "汇文明朝体GBK", "Source Han Serif SC", "Noto Serif SC",
+    "Noto Serif CJK SC", "Huiwen-mincho", serif;
+  --font-display-cn:
+    "Bahnschrift", "Source Han Sans SC", "Noto Sans SC", "HarmonyOS Sans SC", "PingFang SC",
+    "Huiwen-MinchoGBK", "汇文明朝体GBK", "Huiwen-mincho", "Noto Serif SC", sans-serif;
+  --font-mono-num:
+    "Geist Mono", "JetBrains Mono", "Source Code Pro", "Cascadia Mono", "SFMono-Regular",
+    "Consolas", "Liberation Mono", monospace;
+
+  /* Cool Pure Neutral Light Surface (zero unintended yellow putty tint) */
+  --surface-paper: #F6F7F9;
+  --surface-paper-elevated: #FFFFFF;
+  --surface-paper-subtle: #EDF0F4;
+  --ink-primary: #111318;
+  --ink-secondary: #3A4250;
+  --ink-muted: #525A68; /* >= 6.1:1 against #F6F7F9 */
+  --hairline-strong: rgba(17, 19, 24, 0.16);
+  --hairline-subtle: rgba(17, 19, 24, 0.08);
+
+  /* Controlled single accent (clean high-contrast default, override dynamically per brief) */
+  --accent-prussian: #0B3FD6;
+  --accent-prussian-hover: #0035B8;
+  --accent-vermilion: #D92332;
+  --accent-ok: #0F766E;
+  --accent-warn: #B45309;
+  --accent-danger: #DC2626;
+  --focus-ring: #0B3FD6;
+
+  /* Active theme aliases (default: light mineral paper) */
+  --bg-canvas: var(--surface-paper);
+  --bg-panel: var(--surface-paper-elevated);
+  --bg-subtle: var(--surface-paper-subtle);
+  --fg-primary: var(--ink-primary);
+  --fg-secondary: var(--ink-secondary);
+  --fg-muted: var(--ink-muted);
+  --border-hairline: var(--hairline-subtle);
+  --border-strong: var(--hairline-strong);
+  --accent: var(--accent-prussian);
+  --accent-hover: var(--accent-prussian-hover);
+
+  /* Typography scale & density tokens (aligned to TASTE_INVARIANT_KERNEL.md) */
+  --text-body-px: 16px;
+  --text-nav-px: 14px;
+  --text-meta-compact-px: 13px; /* candidate exception: td, th, .meta-compact, kbd ONLY */
+  --text-display-px: 40px;      /* 40 / 16 = 2.5x Persona-A candidate polarity */
+  --line-height-body: 1.62;
+  --line-height-heading: 1.18;
+
+  /* Micro-motion discipline (FE-PAT-01: 160-240ms / 180-220ms) */
+  --motion-fast: 180ms;
+  --motion-ui: 200ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Architectural geometry (crisp hairlines, never pillowy SaaS roundness) */
+  --radius-sharp: 0px;
+  --radius-control: 3px;
+  --touch-target: 44px;
+}
+
+/* Darkroom Polarity (Persona-A Dark — pure neutral carbon #0E1015) */
+[data-theme="dark"] {
+  --bg-canvas: #0E1015;
+  --bg-panel: #141820;
+  --bg-subtle: #1B202B;
+  --fg-primary: #F3F4F6;
+  --fg-secondary: #C9CED6;
+  --fg-muted: #9BA3B2; /* >= 5.8:1 against #141820 */
+  --border-hairline: rgba(243, 244, 246, 0.10);
+  --border-strong: rgba(243, 244, 246, 0.22);
+  --accent: #00D8FF;
+  --accent-hover: #5CE5FF;
+  --accent-vermilion: #FF3B30;
+  --focus-ring: #00D8FF;
+}
+
+/* Obsidian Stage Polarity (High-contrast exhibition / hardware macro ONLY) */
+[data-surface="obsidian-stage"] {
+  --bg-canvas: #090B10;
+  --bg-panel: #12151C;
+  --fg-primary: #FFFFFF;
+  --fg-secondary: #C9CED6;
+}
+
+/* High-Chroma Polarity Surface (decisive chroma or pure abyss, zero murky low-chroma navy) */
+[data-surface="cobalt-obsidian"] {
+  --bg-canvas: #080A0F;
+  --bg-panel: #11151E;
+  --cobalt-electric: #003CE6;
+  --fg-primary: #F6F9FF;
+  --fg-secondary: #D4E2FF;
+  --accent: #00D2FF;
+}
+
+/* ==========================================================================
+   CJK Micro-Typography & Anti-Orphan Rules (FE-PAT-02)
+   ========================================================================== */
+
+html {
+  font-size: 16px;
+  background-color: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: var(--font-sans-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-size: var(--text-body-px);
+  line-height: var(--line-height-body);
+  line-break: strict;
+  overflow-wrap: break-word;
+  hanging-punctuation: allow-end;
+  /* Never apply word-break: keep-all to full Chinese paragraphs */
+}
+
+h1, h2, h3, .display-title {
+  line-height: var(--line-height-heading);
+  text-wrap: balance;
+  font-kerning: normal;
+}
+
+/* Local 2-3 char tail lock to prevent 1-char CJK orphan wrap */
+.cjk-tail-lock,
+.no-split-term {
+  white-space: nowrap;
+}
+
+/* Narrow sidebars & filter rails: forbid justify to avoid river gaps */
+aside,
+nav,
+.sidebar,
+.inspector-rail {
+  text-align: left;
+}
+
+/* Tabular lining numerals for all dense metrics, counts, indices & timestamps */
+.latin-num,
+.num-tabular,
+td[data-numeric="true"],
+time,
+kbd {
+  font-family: var(--font-mono-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Compact metadata exception (strictly >= 13px; never handwriting fonts) */
+td,
+th,
+.meta-compact,
+kbd {
+  font-size: max(var(--text-meta-compact-px), 13px);
+  font-family: var(--font-sans-ui);
+}
+
+/* Accessible focus ring across all interactive surfaces */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Peripheral architectural corner telemetry (web-stage two-tier policy: >= 11px, max 4, <= 36 chars) */
+.corner-telemetry,
+[data-corner-telemetry="true"] {
+  font-family: var(--font-mono-num);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+/* Architectural hairline utility */
+.hairline-top { border-top: 1px solid var(--border-hairline); }
+.hairline-bottom { border-bottom: 1px solid var(--border-hairline); }
+.hairline-left { border-left: 1px solid var(--border-hairline); }
+.hairline-right { border-right: 1px solid var(--border-hairline); }
+
+/* Reduced motion degradation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

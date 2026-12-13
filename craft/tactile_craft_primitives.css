@@ -1,0 +1,199 @@
+/* ==========================================================================
+   /designer Tactile Craft Primitives (Stage-1..3 Optical & Physical Materiality)
+   Offline-safe, zero-CDN, valid CSS only.
+   ========================================================================== */
+
+:root {
+  --craft-alabaster: #FAF8F3;
+  --craft-paper: #F4F1EA;
+  --craft-paper-deep: #E9E4D8;
+  --craft-ink: #15171C;
+  --craft-ink-soft: #434853;
+  --craft-ink-muted: #595E6B;
+  --craft-obsidian: #0C0F17;
+  --craft-darkroom: #11141C;
+  --craft-cobalt: #123C9B;
+  --craft-cobalt-electric: #0A46D4;
+  --craft-cyan: #00A8E8;
+  --craft-crimson: #9F1735;
+  --craft-crimson-hi: #C82348;
+  --craft-crimson-deep: #5B0A1D;
+  --craft-vermilion: #B51D30;
+  --craft-gold: #A9864B;
+  --craft-hairline: rgba(21, 23, 28, 0.22);
+  --craft-hairline-soft: rgba(21, 23, 28, 0.11);
+  --craft-ease-stage: cubic-bezier(0.22, 1, 0.36, 1);
+  --craft-ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 1. Sculpted Constellation Leader Menu (•──) */
+.leader-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
+  border-top: 1px solid var(--craft-hairline);
+  padding-top: 16px;
+}
+
+.leader-link {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 8px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 220ms var(--craft-ease-ui), color 200ms ease;
+}
+
+.leader-link::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+  flex-shrink: 0;
+  transition: width 260ms var(--craft-ease-stage), opacity 200ms ease, background-color 200ms ease;
+}
+
+.leader-link:hover,
+.leader-link[aria-pressed="true"],
+.leader-link[aria-current="true"] {
+  color: var(--craft-crimson);
+  transform: translateX(6px);
+}
+
+.leader-link:hover::before,
+.leader-link[aria-pressed="true"]::before,
+.leader-link[aria-current="true"]::before {
+  width: 48px;
+  opacity: 1;
+  background: var(--craft-crimson);
+}
+
+/* 2. Faceted Diamond & Chamfered Sculpted CTA */
+.sculpted-diamond-cta {
+  position: relative;
+  appearance: none;
+  border: 0;
+  min-height: 56px;
+  padding: 0 38px;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 48%, rgba(0, 0, 0, 0.24) 52%, rgba(0, 0, 0, 0.06) 100%),
+    linear-gradient(95deg, var(--craft-crimson-deep) 0%, var(--craft-crimson-hi) 34%, var(--craft-crimson) 68%, var(--craft-crimson-deep) 100%);
+  clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+  cursor: pointer;
+  transition: transform 220ms var(--craft-ease-ui), filter 220ms ease;
+}
+
+.sculpted-diamond-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.sculpted-diamond-cta:active {
+  transform: translateY(0);
+}
+
+.sculpted-chamfer-cta {
+  appearance: none;
+  border: 0;
+  min-height: 50px;
+  padding: 0 32px;
+  background: var(--craft-vermilion);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  cursor: pointer;
+  transition: transform 200ms var(--craft-ease-ui), opacity 200ms ease;
+}
+
+.sculpted-chamfer-cta:hover {
+  transform: translateY(-2px);
+  opacity: 0.94;
+}
+
+/* 3. Peripheral Architectural Corner Telemetry (Unified Two-Tier Policy: >= 11px, max 4, <= 36 chars) */
+.corner-telemetry {
+  font-family: var(--font-mono-num, "JetBrains Mono", "Cascadia Mono", Consolas, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+}
+
+/* 4. Smoothstep Optical Scrims for Media-Backed Text Contrast Protection */
+.optical-scrim-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(9, 11, 16, 0.86) 0%,
+    rgba(9, 11, 16, 0.56) 36%,
+    rgba(9, 11, 16, 0.18) 68%,
+    rgba(9, 11, 16, 0.0) 100%
+  );
+}
+
+.optical-scrim-left {
+  background: linear-gradient(
+    90deg,
+    rgba(9, 11, 16, 0.88) 0%,
+    rgba(9, 11, 16, 0.62) 44%,
+    rgba(9, 11, 16, 0.14) 76%,
+    rgba(9, 11, 16, 0.0) 100%
+  );
+}
+
+/* 5. Optical Halation Display Typography */
+.halation-title {
+  text-shadow: 0 0 14px rgba(18, 60, 155, 0.16), 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.halation-title-dark {
+  text-shadow: 0 0 18px rgba(0, 168, 232, 0.28), 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* 6. Frameless Studio Instrument Hairline Slider (Tactile Optical Instrument Primitive) */
+input[type="range"].tactile-slider {
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].tactile-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--craft-hairline);
+}
+
+input[type="range"].tactile-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  background: var(--craft-crimson);
+  transform: rotate(45deg);
+  border: 1px solid #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leader-link,
+  .leader-link::before,
+  .sculpted-diamond-cta,
+  .sculpted-chamfer-cta {
+    transition-duration: 0.01ms !important;
+  }
+}

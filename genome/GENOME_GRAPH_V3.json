@@ -1,0 +1,749 @@
+{
+  "schema": "GENOME_GRAPH.v3",
+  "generated_at": "2026-12-06",
+  "clusters": [
+    {
+      "cluster_id": "C01_ARKNIGHTS_HYPERGRYPH_TACTICAL",
+      "name": "Arknights / Hypergryph Tactical UI & Procedural Interactive Web",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "TypeScript + Three.js + Vite + Real-time Procedural SVG",
+        "Adobe Illustrator + Cinema 4D + After Effects + Unity UGUI",
+        "Procedural tapered brush strokes + halftone screens + overprint registration offset"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C02_PERSONA3_RELOAD_KINETIC_UI",
+      "name": "Persona 3 Reload (P3R) 3D-Masked Kinetic UI",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "Unreal Engine 4 custom stencil-mask & NPR cel shaders",
+        "Adobe After Effects motion prototyping & whip-pan spring curves",
+        "Oblique Klein/cobalt grid + dynamic SVG/WebGL silhouette clipping masks"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C03_NEON_CAT_FRAMELESS_SCULPTURAL_UI",
+      "name": "Neon-Cat (Kemao) Frameless Sculptural Spatial UI",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "Frameless 70%+ breathing canvas + handcrafted faceted crystal SVG centerpiece",
+        "Hairline polyline leader-line menu + sculpted diamond primary CTA",
+        "Minimal corner telemetry (11-12px) with zero admin card chrome"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C04_WEBGL_SHADER_SCROLLYTELLING_STAGE",
+      "name": "WebGL / Custom Shader / Interactive Scrollytelling & Creative Web",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "Three.js + WebGL/GLSL + Canvas2D + GSAP (A01, Stripe Press)",
+        "Custom raw WebGL/GLSL + HTML-in-Canvas + embedded WOFF2 (A02, Ciechanowski)",
+        "SvelteKit + D3 + Scrollama + PIXI.js (The Pudding, Nicky Case, Obys)"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C05_EVA_KINETIC_TYPOGRAPHY_DARKROOM",
+      "name": "EVA Kinetic Typography, Optical Darkroom & Glitch HUD",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "Fontworks Matisse-EB / Source Han Serif SC Heavy horizontal scaleX(0.52-0.65)",
+        "Adobe Photoshop + After Effects optical halation bloom + 3-5% film grain",
+        "0px-feather hard polarity cut (#040003 / #D90808 / #0B2C8A) + CAD reticle grid"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C06_CHINESE_CALLIGRAPHY_CINEMA_TITLES",
+      "name": "Chinese Calligraphy Documentary Title Cards & Poetic Cinema",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "Hand-lettered variable-pressure brush calligraphy SVG/PNG title plates",
+        "Monochrome-to-selective-color glass window compositing (DY37-04/07)",
+        "DaVinci Resolve / Photoshop documentary cinema tone grading"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C07_INDUSTRIAL_3D_TEARDOWN_HARDWARE",
+      "name": "Industrial Hardware 3D Teardown, PBR Materiality & Tactile Products",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "CAD (STEP/IGES) -> Cinema 4D / Blender -> Octane/Redshift GPU PBR rendering",
+        "Tripo 3D + Native PowerPoint 3D / multi-layer transparent PNG !! Morph",
+        "Darkroom rim-lit hardware cutouts compatible with PowerPoint x WPS"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C08_CINEMATIC_PPT_MORPH_EDITORIAL_DECKS",
+      "name": "Cinematic Native PowerPoint !! Morph & High-Craft Editorial Decks",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "Microsoft PowerPoint native !! Morph + off-canvas staging + Office COM 1080p QA",
+        "Adobe Photoshop multi-layer cutouts + cotton broadsheet / kraft textures",
+        "Windows CMAP split typography + G-01..G-28 zero-overlap geometry checks"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C09_HIGH_CRAFT_PRODUCT_UI_DESIGN_ENG",
+      "name": "High-Craft Functional Product UI & Design Engineering (Persona-A)",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "1px architectural hairline grids + solid anti-bleed mineral/obsidian surfaces",
+        "Sub-200ms Emil Kowalski spring physics + 8 required interactive states + focus_return",
+        "W3C Design Tokens + tabular-nums telemetry + WCAG >=4.5:1 contrast"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C10_EDITORIAL_BROADSHEET_DATAVIZ_WECHAT",
+      "name": "Editorial Broadsheet, Swiss Grid, Data Journalism & WeChat Long-Form",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "Swiss International 6x8 mathematical grid + hairline tabular-nums ledgers",
+        "D3.js / SVG / HTML5 interactive data essays (OWID, Distill, Seeing Theory)",
+        "WeChat 677px 100% inline CSS + 0px vertical slice progression + native SVG click-reveal"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C11_ILLUSTRATION_PHOTOGRAPHY_AMBIENT_ART",
+      "name": "Ligne Claire Illustration, Analog Photography & Ambient Wallpaper Art",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "Clip Studio Paint / SAI vector line art + Photoshop halftone & grain grading",
+        "35mm analog film color photography (Saul Leiter / Alex Webb lineage)",
+        "Curated ambient plate compositing with optical scrim protection"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C12_PROCEDURAL_MOTION_STATE_MACHINE_AIGC",
+      "name": "Procedural Motion, State-Machine Runtimes & Video/AIGC Toolchains",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "Rive state-machine runtime + GSAP + Three.js",
+        "Manim procedural mathematical animation + Cavalry vector motion",
+        "IntersectionObserver offscreen pause + prefers-reduced-motion static fallback"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C13_SCIENTIFIC_EDA_ACADEMIC_VISUALS",
+      "name": "Scientific Plotting, Academic Typesetting & Hardware/EDA Interfaces",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "Canvas2D/WebGL2 60fps oscilloscope & schematic telemetry viewers (KiCanvas, VOFA+, Foxglove)",
+        "Paul Tol colorblind-safe scientific trace palettes + tabular-nums readouts",
+        "Typst / LaTeX + TikZ + SciencePlots high-precision engineering visuals"
+      ],
+      "provenance_tier": "candidate"
+    },
+    {
+      "cluster_id": "C14_UNVERIFIED_DISCOVERY_POOL_UNKNOWN",
+      "name": "Platform-Aggregated & Unverified Creator Pool (Honest UNKNOWN Toolchain)",
+      "asset_count": 0,
+      "verified_toolchains": [
+        "UNKNOWN (creator pipeline not publicly verified; never promote to verified)"
+      ],
+      "provenance_tier": "candidate"
+    }
+  ],
+  "archetypes": [
+    {
+      "archetype_id": "APP_MINERAL_PAPER_CURATORIAL",
+      "mode": "app-ui",
+      "cluster_id": "C09_HIGH_CRAFT_PRODUCT_UI_DESIGN_ENG",
+      "recipe_or_specimen_id": "UI_REC_01_curatorial_triage_workbench",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": false,
+      "keywords": [
+        "画廊",
+        "素材库",
+        "分流",
+        "审阅",
+        "抽屉",
+        "策展",
+        "评审",
+        "筛选工作台",
+        "工作台",
+        "triage",
+        "curatorial",
+        "gallery",
+        "inspector"
+      ],
+      "production_toolchain": "UI_REC_01 Mineral Paper #F7F6F2 + 1px architectural hairline + 200px/48px adaptive inspector shell (>=65% #result-stage) + 8 interactive states",
+      "required_craft_primitives": [
+        "mineral_paper_ground",
+        "architectural_1px_hairline",
+        "adaptive_rail_inspector_shell",
+        "tabular_nums_ledger_strip",
+        "eight_state_focus_return"
+      ],
+      "negative_space_floor": 0.35,
+      "hero_char_budget": 48,
+      "palette_polarity": "light",
+      "layout_variant": "asymmetric-rail-inspector",
+      "motion_profile": "emil-180ms-ease",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "min_stage_ratio": 0.65,
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "APP_EDA_TELEMETRY_SCOPE",
+      "mode": "app-ui",
+      "cluster_id": "C13_SCIENTIFIC_EDA_ACADEMIC_VISUALS",
+      "recipe_or_specimen_id": "UI_REC_02_eda_telemetry_oscilloscope",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": false,
+      "keywords": [
+        "示波器",
+        "串口",
+        "波形",
+        "pcb",
+        "stm32",
+        "遥测",
+        "硬件",
+        "eda",
+        "vofa",
+        "信号",
+        "频谱",
+        "通道",
+        "逻辑分析",
+        "oscilloscope",
+        "telemetry",
+        "waveform",
+        "rhine"
+      ],
+      "production_toolchain": "Canvas2D/WebGL2 60fps multi-channel oscilloscope viewport + Paul Tol colorblind-safe traces + trigger/timebase instrument rail + tabular-nums readouts",
+      "required_craft_primitives": [
+        "live_canvas_oscilloscope",
+        "paul_tol_colorblind_safe_traces",
+        "oscilloscope_graticule_grid",
+        "tabular_nums_telemetry_rail",
+        "eight_state_instrument_controls"
+      ],
+      "negative_space_floor": 0.28,
+      "hero_char_budget": 42,
+      "palette_polarity": "dark",
+      "layout_variant": "instrument-scope-rail",
+      "motion_profile": "60fps-canvas-180ms-ui",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "min_stage_ratio": 0.7,
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "APP_RAYCAST_LINEAR_OBSIDIAN",
+      "mode": "app-ui",
+      "cluster_id": "C09_HIGH_CRAFT_PRODUCT_UI_DESIGN_ENG",
+      "recipe_or_specimen_id": "UI_REC_03_obsidian_command_launcher",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": false,
+      "keywords": [
+        "暗色",
+        "键盘",
+        "指令",
+        "启动器",
+        "快捷键",
+        "linear",
+        "raycast",
+        "命令",
+        "命令面板",
+        "终端",
+        "obsidian",
+        "command",
+        "palette",
+        "launcher"
+      ],
+      "production_toolchain": "Obsidian Darkroom #111317 + 1px inner specular highlight + keyboard-first fuzzy command palette + Emil Kowalski <200ms transitions + focus_return",
+      "required_craft_primitives": [
+        "obsidian_darkroom_surface",
+        "specular_1px_hairline",
+        "keyboard_command_palette",
+        "kbd_shortcut_hints",
+        "eight_state_focus_return"
+      ],
+      "negative_space_floor": 0.36,
+      "hero_char_budget": 40,
+      "palette_polarity": "dark",
+      "layout_variant": "command-palette-split",
+      "motion_profile": "emil-160ms-snappy",
+      "compatible_densities": [
+        "standard"
+      ],
+      "min_stage_ratio": 0.65,
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "APP_SWISS_DENSE_LEDGER",
+      "mode": "app-ui",
+      "cluster_id": "C10_EDITORIAL_BROADSHEET_DATAVIZ_WECHAT",
+      "recipe_or_specimen_id": "UI_REC_04_swiss_dense_analytical_ledger",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": false,
+      "keywords": [
+        "高密度",
+        "多栏",
+        "台账",
+        "对比",
+        "表格",
+        "数据",
+        "筛选表",
+        "科研实验",
+        "参数",
+        "财务",
+        "瑞士",
+        "报表",
+        "ledger",
+        "tabular",
+        "swiss",
+        "analytical"
+      ],
+      "production_toolchain": "Swiss International 6x8 hairline grid + asymmetric hero KPI strip + sortable dense analytical ledger (td/th >=13px tabular-nums) + inline sparklines",
+      "required_craft_primitives": [
+        "swiss_hairline_ledger",
+        "asymmetric_hero_kpi_strip",
+        "inline_svg_sparklines",
+        "tabular_nums_alignment",
+        "eight_state_table_filters"
+      ],
+      "negative_space_floor": 0.3,
+      "hero_char_budget": 46,
+      "palette_polarity": "light",
+      "layout_variant": "swiss-broadsheet-ledger",
+      "motion_profile": "crisp-160ms-tabular",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "min_stage_ratio": 0.65,
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "APP_COMPACT_HUD_PANEL",
+      "mode": "app-ui",
+      "cluster_id": "C09_HIGH_CRAFT_PRODUCT_UI_DESIGN_ENG",
+      "recipe_or_specimen_id": "UI_REC_05_frameless_studio_hud",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": false,
+      "keywords": [
+        "浮窗",
+        "无边框",
+        "桌面",
+        "额度",
+        "监控",
+        "紧凑",
+        "hud",
+        "orb",
+        "状态",
+        "悬浮",
+        "小组件",
+        "frameless",
+        "quota",
+        "studio"
+      ],
+      "production_toolchain": "Opaque anti-bleed studio HUD (FE-PAT-01 >=70% primary focus) + tactile SVG radial/linear quota gauges + zero wallpaper bleed + 180ms state toggles",
+      "required_craft_primitives": [
+        "opaque_anti_bleed_hud",
+        "svg_radial_linear_gauges",
+        "dense_70pct_primary_focus",
+        "tabular_nums_quota_meters",
+        "eight_state_hud_controls"
+      ],
+      "negative_space_floor": 0.34,
+      "hero_char_budget": 36,
+      "palette_polarity": "dark",
+      "layout_variant": "frameless-compact-hud",
+      "motion_profile": "tactile-180ms-detent",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "min_stage_ratio": 0.7,
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "WEB_KEMAO_FRAMELESS_CRYSTAL",
+      "mode": "web-stage",
+      "cluster_id": "C03_NEON_CAT_FRAMELESS_SCULPTURAL_UI",
+      "recipe_or_specimen_id": "WEB_SPEC_END01_museum_side_whisper",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": false,
+      "keywords": [
+        "氖猫",
+        "无框",
+        "晶体",
+        "雕塑",
+        "引线",
+        "菱形",
+        "纯白画布",
+        "数字博物馆",
+        "沉浸式",
+        "特展网站",
+        "展厅",
+        "kemao",
+        "crystal",
+        "frameless",
+        "museum"
+      ],
+      "production_toolchain": "70%+ frameless pure-paper breathing canvas + handcrafted multi-facet refractive crystal SVG (>=120 primitives) + diegetic radial hotspots OR single sculpted geometric CTA (never stack both jump list + CTA on short pages) + 3% feTurbulence grain",
+      "required_craft_primitives": [
+        "frameless_breathing_canvas",
+        "faceted_crystal_svg_centerpiece",
+        "diegetic_leader_hotspots_or_single_sculpted_cta",
+        "feturbulence_3pct_grain"
+      ],
+      "negative_space_floor": 0.68,
+      "hero_char_budget": 32,
+      "palette_polarity": "light",
+      "layout_variant": "frameless-crystal-centerpiece",
+      "motion_profile": "refractive-480ms-float",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "WEB_ARKNIGHTS_PROCEDURAL_SVG",
+      "mode": "web-stage",
+      "cluster_id": "C01_ARKNIGHTS_HYPERGRYPH_TACTICAL",
+      "recipe_or_specimen_id": "WEB_SPEC_S01_cinematic_self_editing_stage",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": true,
+      "keywords": [
+        "明日方舟",
+        "众生行记",
+        "构造线",
+        "星盘",
+        "浑仪",
+        "互动地图",
+        "arknights",
+        "套印",
+        "半调",
+        "莱茵",
+        "鹰角",
+        "终末地",
+        "astrolabe",
+        "blueprint"
+      ],
+      "production_toolchain": "Procedural SVG tapered calligraphic rings & CAD astrolabe (>=140 primitives) + halftone dot screen + overprint registration offset + Canvas2D pointer-avoiding flock",
+      "required_craft_primitives": [
+        "procedural_tapered_svg_astrolabe",
+        "halftone_dot_screen",
+        "overprint_registration_offset",
+        "canvas2d_boids_flock",
+        "cad_coordinate_ticks"
+      ],
+      "negative_space_floor": 0.58,
+      "hero_char_budget": 36,
+      "palette_polarity": "light",
+      "layout_variant": "procedural-astrolabe-stage",
+      "motion_profile": "orbital-620ms-inertia",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "WEB_P3R_KINETIC_MASK_STAGE",
+      "mode": "web-stage",
+      "cluster_id": "C02_PERSONA3_RELOAD_KINETIC_UI",
+      "recipe_or_specimen_id": "WEB_SPEC_S04_vertical_to_horizontal_gallery",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": true,
+      "keywords": [
+        "p3r",
+        "女神异闻录",
+        "克莱因蓝",
+        "钴蓝",
+        "斜切网格",
+        "遮罩",
+        "作品集",
+        "月行水上",
+        "构成主义",
+        "oblique",
+        "cobalt",
+        "kinetic"
+      ],
+      "production_toolchain": "Oblique cobalt/Klein-blue geometric grid + dynamic SVG polygonal stencil mask + Canvas2D caustic wave shimmer + whip-pan overshoot spring navigation",
+      "required_craft_primitives": [
+        "oblique_cobalt_grid",
+        "polygonal_stencil_mask",
+        "canvas2d_caustic_shimmer",
+        "whip_pan_spring_menu",
+        "hard_polarity_ribbon"
+      ],
+      "negative_space_floor": 0.5,
+      "hero_char_budget": 30,
+      "palette_polarity": "cobalt-polarity",
+      "layout_variant": "oblique-cobalt-mask-stage",
+      "motion_profile": "whip-pan-260ms-overshoot",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "WEB_EVA_DARKROOM_OPTICAL",
+      "mode": "web-stage",
+      "cluster_id": "C05_EVA_KINETIC_TYPOGRAPHY_DARKROOM",
+      "recipe_or_specimen_id": "WEB_SPEC_M05_impasto_brush_reveal",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": true,
+      "keywords": [
+        "eva",
+        "暗房",
+        "剧场版",
+        "极性硬切",
+        "故障",
+        "matisse",
+        "明朝",
+        "光晕",
+        "颗粒",
+        "darkroom",
+        "halation",
+        "glitch"
+      ],
+      "production_toolchain": "Source Han Serif Heavy horizontal scaleX(0.58) + multi-layer optical halation bloom + feTurbulence 4% film grain + 0px-feather polarity cut + 1px reticle matrix",
+      "required_craft_primitives": [
+        "condensed_mincho_scalex",
+        "optical_halation_bloom",
+        "feturbulence_film_grain",
+        "zero_feather_polarity_cut",
+        "reticle_cad_bleed_frame"
+      ],
+      "negative_space_floor": 0.52,
+      "hero_char_budget": 28,
+      "palette_polarity": "dark",
+      "layout_variant": "eva-optical-darkroom",
+      "motion_profile": "hard-cut-optical-flash",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "WEB_CALLIGRAPHY_CINEMA_SCROLL",
+      "mode": "web-stage",
+      "cluster_id": "C06_CHINESE_CALLIGRAPHY_CINEMA_TITLES",
+      "recipe_or_specimen_id": "WEB_SPEC_M03_cloud_scroll_borne",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": false,
+      "keywords": [
+        "书法",
+        "片头",
+        "纪实",
+        "字素",
+        "山水",
+        "诗意",
+        "摄影",
+        "长卷",
+        "东方",
+        "宣纸",
+        "水墨",
+        "飞白",
+        "calligraphy",
+        "cinema",
+        "oriental"
+      ],
+      "production_toolchain": "Bespoke tapered-brush feibai calligraphy SVG title plate + selective-color cinema glass window + xuan-paper grain + poetic horizontal/vertical scroll rhythm",
+      "required_craft_primitives": [
+        "feibai_calligraphy_svg_filter",
+        "selective_color_cinema_window",
+        "xuan_paper_grain_overlay",
+        "vertical_spine_title_lockup",
+        "generous_poetic_whitespace"
+      ],
+      "negative_space_floor": 0.62,
+      "hero_char_budget": 32,
+      "palette_polarity": "editorial-warm",
+      "layout_variant": "calligraphy-cinema-scroll",
+      "motion_profile": "cinema-750ms-drift",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "DECK_FORMAL_ACADEMIC_DEFENSE",
+      "mode": "deck",
+      "cluster_id": "C08_CINEMATIC_PPT_MORPH_EDITORIAL_DECKS",
+      "recipe_or_specimen_id": "A6_formal_defense_guide",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": false,
+      "keywords": [
+        "答辩",
+        "盲审",
+        "正式",
+        "科研",
+        "北交大",
+        "学位",
+        "汇报",
+        "学术",
+        "论文",
+        "开题",
+        "中期",
+        "defense",
+        "academic",
+        "formal"
+      ],
+      "production_toolchain": "A6/15A Formal Defense Minimal + Office COM 1080p verification + Windows CMAP split + G-01..G-28 zero-overlap + restrained Swiss academic typography",
+      "required_craft_primitives": [
+        "full_bleed_scrim_cover_plate",
+        "strict_3x_title_scale_polarity",
+        "zero_mechanical_cover_badge",
+        "g22_zero_overlap_layout",
+        "academic_restrained_palette"
+      ],
+      "negative_space_floor": 0.55,
+      "hero_char_budget": 30,
+      "palette_polarity": "light",
+      "layout_variant": "formal-defense-monolith",
+      "motion_profile": "ppt-wps-restrained-morph",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "DECK_HARDWARE_TEARDOWN_MORPH",
+      "mode": "deck",
+      "cluster_id": "C07_INDUSTRIAL_3D_TEARDOWN_HARDWARE",
+      "recipe_or_specimen_id": "A10_industrial_hardware_tech",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": false,
+      "keywords": [
+        "硬件",
+        "镜组",
+        "拆解",
+        "微距",
+        "暗房",
+        "器物",
+        "wps",
+        "powerpoint",
+        "路演",
+        "发布会",
+        "工业设计",
+        "hardware",
+        "teardown",
+        "morph",
+        "keynote"
+      ],
+      "production_toolchain": "A10/C05 PBR darkroom cutouts + PPTxWPS safe intersection (multi-layer transparent PNG !! Morph / zero-onClick video) + Rams studio grey & obsidian contrast",
+      "required_craft_primitives": [
+        "darkroom_hardware_cutout",
+        "persistent_morph_entity_graph",
+        "rams_studio_callout_lines",
+        "high_contrast_spec_lockup",
+        "ppt_wps_safe_intersection"
+      ],
+      "negative_space_floor": 0.52,
+      "hero_char_budget": 28,
+      "palette_polarity": "dark",
+      "layout_variant": "hardware-teardown-morph",
+      "motion_profile": "ppt-morph-850ms-persistent",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "WECHAT_SLICED_MATERIAL_ESSAY",
+      "mode": "wechat",
+      "cluster_id": "C10_EDITORIAL_BROADSHEET_DATAVIZ_WECHAT",
+      "recipe_or_specimen_id": "WEB_SPEC_S02_scroll_linked_material_and_wechat",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": false,
+      "keywords": [
+        "公众号",
+        "微信",
+        "长图文",
+        "材质",
+        "横滑",
+        "切片",
+        "画卷",
+        "复盘",
+        "长文",
+        "特稿",
+        "wechat",
+        "essay",
+        "sliced"
+      ],
+      "production_toolchain": "677px 100% inline CSS + 2x/3x opaque dark-mode-safe plates + 0px seamless vertical material slice progression + magazine masthead (zero border-left callout walls)",
+      "required_craft_primitives": [
+        "wechat_677px_inline_css",
+        "zero_px_vertical_material_slices",
+        "magazine_masthead_typography",
+        "opaque_dark_mode_safe_plates",
+        "zero_border_left_wall"
+      ],
+      "negative_space_floor": 0.42,
+      "hero_char_budget": 38,
+      "palette_polarity": "editorial-warm",
+      "layout_variant": "wechat-material-slice-progression",
+      "motion_profile": "wechat-zero-js-slice",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "local_anchors": []
+    },
+    {
+      "archetype_id": "WECHAT_INTERACTIVE_SVG_ESSAY",
+      "mode": "wechat",
+      "cluster_id": "C10_EDITORIAL_BROADSHEET_DATAVIZ_WECHAT",
+      "recipe_or_specimen_id": "WEB_SPEC_S04_vertical_to_horizontal_gallery",
+      "provenance_strength": "candidate",
+      "forbid_formal_defense": false,
+      "keywords": [
+        "svg",
+        "交互",
+        "点击",
+        "揭层",
+        "点击展开",
+        "互动长文",
+        "动效排版",
+        "横向滑动",
+        "interactive",
+        "tap-reveal"
+      ],
+      "production_toolchain": "677px 100% inline CSS + native WeChat inline <svg><animate begin='click'> tap-reveal mechanics + horizontal scroll gallery track",
+      "required_craft_primitives": [
+        "wechat_677px_inline_css",
+        "inline_svg_click_animate",
+        "horizontal_scroll_plate_slot",
+        "magazine_masthead_typography",
+        "zero_border_left_wall"
+      ],
+      "negative_space_floor": 0.44,
+      "hero_char_budget": 34,
+      "palette_polarity": "light",
+      "layout_variant": "wechat-inline-svg-interactive",
+      "motion_profile": "svg-smil-click-reveal",
+      "compatible_densities": [
+        "standard",
+        "high"
+      ],
+      "local_anchors": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "id": "reference-a",
+      "verdict": "prefer",
+      "kept_aspects": [
+        "layout"
+      ],
+      "comment": "借鉴留白和视线方向。"
+    },
+    {
+      "id": "reference-b",
+      "verdict": "keep_part",
+      "kept_aspects": [
+        "typography"
+      ],
+      "comment": "只参考标题和正文的比例。"
+    },
+    {
+      "id": "reference-c",
+      "verdict": "reject",
+      "kept_aspects": [],
+      "comment": "不保留该方向。"
+    }
+  ]
+}

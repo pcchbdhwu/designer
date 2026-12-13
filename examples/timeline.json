@@ -1,0 +1,25 @@
+{
+  "fps": "24",
+  "total_frames": 96,
+  "beat_grid": [
+    0,
+    48,
+    96
+  ],
+  "cuts": [
+    {
+      "start": 0,
+      "end": 48,
+      "source_start": 24,
+      "source_end": 72,
+      "source_frames": 120
+    },
+    {
+      "start": 48,
+      "end": 96,
+      "source_start": 0,
+      "source_end": 48,
+      "source_frames": 72
+    }
+  ]
+}
