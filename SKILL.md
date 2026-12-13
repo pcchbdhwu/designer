@@ -1,6 +1,7 @@
 ---
 name: designer
-description: "统一 `/` 专属视觉与前端设计师入口（/designer）：按媒介无泄漏分流至日常功能工作台 app-ui、平面海报 poster、策展特展网页 web-stage、16:9 演示文稿 deck、677px 公众号长文 wechat、时间轴视频 video-edit 与 ego-browser 人机共采 curate，执行「真借鉴分拣 + 纵向单环节单一注意力 × 横向单环节多 Subagent 分向探索 + 逐层冻结与零上下文盲审」普适闭环。"
+license: MIT
+description: "Use this Antigravity design skill to design or review UI/UX, web pages, posters, presentation slides, WeChat articles and video edits. Compare layouts, extract composition or typography from references, and check PPTX font sizes or cut timing. 适用于界面设计、前端工作台、海报排版、展陈网页、PPT 答辩、公众号长图、视频剪辑和参考图取舍。"
 ---
 
 # `/designer` 统一视觉与前端设计总控

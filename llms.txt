@@ -1,15 +1,19 @@
 # Designer
 
-> Public draft of pcchbdhwu's Antigravity /designer skill for cross-media visual design, reference analysis, layout comparison and delivery checks.
+> An Antigravity design skill for UI and web design, posters, presentation layouts, WeChat articles, video editing and reference selection. The skill is written in Chinese. The Python selector accepts English or Chinese task descriptions.
 
 ## Start here
 
-- [SKILL.md](SKILL.md) — workflow and routing in Chinese.
-- [English overview](README.en.md) — demo and limits.
-- [Seven example briefs](examples/preview.py) — run from the repo root with Python 3.10+ and a fresh output directory.
-- [Selector](scripts/select_recipe.py) — DESIGN_BRIEF.v2 for app-ui, poster, web-stage, deck, wechat, video-edit or curate.
-- [Craft pipeline](craft/art_pipeline.py) — local HTML studies for app-ui, web-stage, deck and wechat.
-- [Verification](docs/tools.md) — optional dependencies, commands and limitations.
-- [Tests](tests/test_designer_skill.py) — independent local checks for the public draft.
+- [Skill instructions](https://raw.githubusercontent.com/pcchbdhwu/designer/main/SKILL.md) — workflow, mode selection and review criteria.
+- [English guide](https://github.com/pcchbdhwu/designer/blob/main/README.en.md) — project installation and offline preview.
+- [中文指南](https://github.com/pcchbdhwu/designer) — 示例、安装与适用范围。
+- [Seven sample briefs](https://raw.githubusercontent.com/pcchbdhwu/designer/main/examples/briefs.json) — selected fields, reference paths and available previews.
+- [Screenshots and measurements](https://github.com/pcchbdhwu/designer/blob/main/docs/gallery.md) — a measured layout example and controls to try.
+- [MIT license](https://github.com/pcchbdhwu/designer/blob/main/LICENSE) — terms for the public skill.
 
-Do not infer an installed plugin, access to a personal library, or a completed visual review from a generated brief.
+## Run and verify
+
+- [Selector](https://github.com/pcchbdhwu/designer/blob/main/scripts/select_recipe.py) — DESIGN_BRIEF.v2 for app-ui, poster, web-stage, deck, wechat, video-edit or curate.
+- [Python 3.10+ demo](https://github.com/pcchbdhwu/designer/blob/main/examples/preview.py) — seven briefs and four local HTML studies using sample data. Full briefs can contain local paths.
+- [Tool requirements](https://github.com/pcchbdhwu/designer/blob/main/docs/tools.md) — browser geometry, poster, PPTX and timeline checks. Actual assets and host support are needed for a full review.
+- [Offline tests](https://github.com/pcchbdhwu/designer/blob/main/tests/test_designer_skill.py) — routing, reference handling, output protection and validation examples.

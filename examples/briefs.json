@@ -1,0 +1,62 @@
+{
+  "source": "examples/preview.py",
+  "brief_schema": "DESIGN_BRIEF.v2",
+  "samples": [
+    {
+      "mode": "app-ui",
+      "task": "双通道示波器波形工作台",
+      "chosen_recipe": "UI_REC_02_eda_telemetry_oscilloscope@3.0.0-genome-contract",
+      "reference": "references/app-ui.md",
+      "html_preview": "app-ui.html",
+      "min_stage_ratio": 0.7,
+      "pack_status": "fallback_used"
+    },
+    {
+      "mode": "poster",
+      "task": "为摄影展做一张海报，人物向左走，保留右侧片名",
+      "chosen_recipe": "POSTER_MULTI_ROUTE_CRAFT_KERNEL@3.0.0-poster-contract",
+      "reference": "references/poster.md",
+      "html_preview": null
+    },
+    {
+      "mode": "web-stage",
+      "task": "无框晶体数字博物馆展台",
+      "chosen_recipe": "WEB_SPEC_END01_museum_side_whisper@3.0.0-genome-contract",
+      "reference": "references/web-stage.md",
+      "html_preview": "web-stage.html",
+      "pack_status": "fallback_used"
+    },
+    {
+      "mode": "deck",
+      "task": "海岸观测研究答辩",
+      "chosen_recipe": "A6_formal_defense_guide@3.0.0-genome-contract",
+      "reference": "references/deck-ppt.md",
+      "html_preview": "deck.html",
+      "pack_status": "fallback_used"
+    },
+    {
+      "mode": "wechat",
+      "task": "公众号图文切片",
+      "chosen_recipe": "WEB_SPEC_S02_scroll_linked_material_and_wechat@3.0.0-genome-contract",
+      "reference": "references/wechat.md",
+      "html_preview": "wechat.html",
+      "pack_status": "fallback_used"
+    },
+    {
+      "mode": "video-edit",
+      "task": "两镜头剪辑，先听见潮声再看到海面",
+      "chosen_recipe": "VIDEO_TIMELINE@1",
+      "reference": "references/video-edit.md",
+      "html_preview": null,
+      "pack_status": "gap"
+    },
+    {
+      "mode": "curate",
+      "task": "挑选画廊参考，分离布局、字阶与否决项",
+      "chosen_recipe": "UI_REC_01_curatorial_triage_workbench@3.0.0-genome-contract",
+      "reference": "references/ego-curation-loop.md",
+      "html_preview": null,
+      "pack_status": "fallback_used"
+    }
+  ]
+}

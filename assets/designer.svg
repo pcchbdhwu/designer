@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-labelledby="title">
+  <title id="title">Designer</title>
+  <rect width="80" height="80" rx="18" fill="#f5f4f0"/>
+  <g transform="translate(10 13)" fill="#121523">
+    <path d="M14 2h31L30 26H0Z"/>
+    <path d="M47 5 60 28 46 51H17Z"/>
+    <path d="M0 30h27L13 52Z" fill="#b32d3d"/>
+  </g>
+</svg>

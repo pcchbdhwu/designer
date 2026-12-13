@@ -1,0 +1,7 @@
+interface:
+  display_name: "Designer"
+  short_description: "Compare layouts for UI, posters, slides and the web"
+  icon_small: "./assets/designer.svg"
+  icon_large: "./assets/designer-icon.png"
+  brand_color: "#B32D3D"
+  default_prompt: "Use $designer to compare two layouts for a photo exhibition poster and show how each keeps the date legible."
