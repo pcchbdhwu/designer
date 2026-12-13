@@ -77,6 +77,15 @@ class DesignerPreview(unittest.TestCase):
         with self.assertRaises(ValueError):
             compile_specimen_html("poster", "海报", sample("poster"))
 
+    def test_study_copy_does_not_echo_internal_terms(self):
+        web = compile_specimen_html("web-stage", TASKS["web-stage"], sample("web-stage"))
+        self.assertIn("切换下方两个视图", web)
+        self.assertNotIn("的Handcrafte", web)
+        article = compile_specimen_html("wechat", TASKS["wechat"], sample("wechat"))
+        self.assertIn("轻触右侧色块", article)
+        self.assertNotIn("公众号图文切片核心脉络", article)
+        self.assertIn('pointer-events="none">轻触展开', article)
+
     def test_timeline_and_gap(self):
         spec = json.loads((ROOT / "examples/timeline.json").read_text(encoding="utf8"))
         self.assertEqual(video_gate.timeline(spec)["cuts"], 2)

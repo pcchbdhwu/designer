@@ -1006,8 +1006,7 @@ def _compile_web_stage(ctx: dict[str, Any], kernel_css: str, tactile_css: str) -
 
     speed_mult = "1.45" if motion == "kinetic-flock" else ("0.7" if motion == "precision-vernier" else "0.95")
     particle_count = 36 if motion == "kinetic-flock" else 24
-    clean_focus = _clean_semantic_phrase(ctx["focal_subject"]) or "核心空间关系"
-    lead_copy = f"围绕「{ctx['subject_title'][:12]}」的{clean_focus[:10]}展开交互观测。"
+    lead_copy = "切换下方两个视图，比较图形旋转前后的线条和留白。"
     telemetry_text = f"{ctx['subject_title'][:14]} · 实时视图"[:36]
     directives_attr = html.escape(",".join(directives) if directives else "default")
 
@@ -2303,15 +2302,11 @@ def _synthesize_wechat_editorial_copy(ctx: dict[str, Any]) -> tuple[str, str, st
         body_2 = f"{material_note}下方的连续剖面视图还原了视线转折处的进深比例与游览节奏。"
         caption = f"图注：{title} · {focus_term}空间关系示意" + (f"（参考：{custom_asset}）。" if custom_asset else "。")
     else:
-        focus_term = custom_focal or f"{title}核心脉络"
-        material_note = f"结合「{custom_asset}」的具体线索，" if custom_asset else ""
-        lead = f"围绕「{title}」的来龙去脉与{focus_term}展开专题梳理。"
-        body_1 = (
-            f"理解{title}的关键，在于看清{focus_term}如何串联起具体场景中的关键细节。"
-            f"把注意力放回核心事实本身，事物之间的内在脉络自然清晰浮现。"
-        )
-        body_2 = f"{material_note}下方连贯展开的图解切片将局部细节与整体结构放在同一视线轴上加以对照。"
-        caption = f"图注：{title} · {focus_term}专题结构示意" + (f"（参考：{custom_asset}）。" if custom_asset else "。")
+        # The default geometry study has no article or source artwork to describe.
+        lead = "先看左边的圆，再沿着虚线找到右边的长条。"
+        body_1 = "把手机拿远一点。先消失的是细线、色块，还是文字？换回正常阅读距离，再看一遍。"
+        body_2 = "轻触右侧色块，让它向右展开。如果阅读器没有播放动画，仍可对照圆和长条的起点。"
+        caption = "图中虚线穿过圆心和长条中线。"
 
     return lead, body_1, body_2, caption
 
@@ -2383,7 +2378,7 @@ def _compile_wechat(ctx: dict[str, Any]) -> str:
         f'<rect x="214" y="54" width="{init_bar_w}" height="82" fill="{accent}" fill-opacity="0.16" stroke="{accent}" stroke-width="1.2">'
         f'<animate attributeName="width" from="{init_bar_w}" to="{target_bar_w}" dur="0.65s" begin="click" fill="freeze" />'
         "</rect>"
-        f'<text x="230" y="100" fill="{fg_main}" font-size="15" font-family="PingFang SC,Microsoft YaHei,sans-serif">轻触展开「{html.escape(ctx["subject_title"][:10])}」剖面</text>'
+        f'<text x="230" y="100" fill="{fg_main}" font-size="25" font-family="PingFang SC,Microsoft YaHei,sans-serif" pointer-events="none">轻触展开</text>'
         "</svg>"
         "</section>"
     )
