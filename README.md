@@ -1,82 +1,89 @@
-# Designer · 设计技能
+# Designer
 
-[English](README.en.md) · [SKILL.md](SKILL.md) · [样张](docs/gallery.md) · [下载](https://github.com/pcchbdhwu/designer/archive/refs/heads/main.zip) · [MIT](LICENSE)
+[中文](README.zh-CN.md) · [Skills.sh](https://www.skills.sh/pcchbdhwu/designer/designer) · [SKILL.md](SKILL.md) · [Gallery](docs/gallery.md) · [MIT](LICENSE)
 
-[![Designer 的星盘封面，使用展陈网页工作流中的程序化图形绘制](assets/designer.png)](docs/gallery.md)
+[![Designer, an Antigravity design skill. The astrolabe comes from its exhibition page renderer.](assets/designer.png)](docs/gallery.md)
 
-**Designer is an AI design skill for Antigravity.** Compare layouts for UI, web, poster and presentation design, then check the result in its intended medium.
+**Designer is an AI design skill for Antigravity and Codex.** Compare UI layouts, plan a poster, review a slide deck or catch a missing frame in an edit. Each medium has its own workflow and checks.
 
-这是我在 Antigravity 里日常使用的 `/designer` 的公开预览版。它帮 Agent 拆解参考图、比较两种构图，并把“好看一点”变成可以验收的要求。
+I built `/designer` around questions I kept asking in reviews. Can you still read both waveforms at 1024 px? Did a cut move by one frame? Which text on this slide is too small?
 
-> 做一张摄影展海报。把人物放在圆框里，要有冲出画面的感觉。展期必须一眼就能看清。
+## Try a design review
 
-这里，**冲出画面**是目标，**圆框**是一种想法，**展期清晰**是硬要求。让 Agent 先画两张小稿。一张让人物在框内向前倾，另一张让肩膀越过框沿。缩到手机预览大小，再看哪张既保留了动作，也读得清日期。
+A short presentation uses a wave to illustrate a cut. Its caption is set at **12 pt** and the second shot starts **one frame late**. Run two checks, switch between the original and corrected versions, then open the editable PowerPoint files.
 
-## 先看两个实际样张
-
-<a href="assets/app-ui.png"><img src="assets/app-ui.png" width="49%" alt="双通道示波器工作台，左侧切换通道，右侧对照两条模拟波形"></a>
-<a href="assets/web-stage.png"><img src="assets/web-stage.png" width="49%" alt="数字博物馆展台，星盘与说明分列两侧，切换视角观察留白"></a>
-
-左边的工作台要给读数和波形留足空间。右边的展台要让人先看到展品，再找到切换视角的入口。两张图都来自 [同一个示例脚本](examples/preview.py)，点图可看原尺寸。
-
-## 在本地试一次
-
-基础示例只用 Python 3.10+ 标准库，下载后可以离线运行。`preview` 必须是一个新目录。
+[![Interactive review of a slide and an edit. The small caption and gap at frame 48 are marked.](assets/review.png)](docs/review.md)
 
 ```sh
 git clone https://github.com/pcchbdhwu/designer.git
 cd designer
-python -B examples/preview.py --out-dir preview
+python -B examples/review.py --out-dir review
 ```
 
-打开 `preview/app-ui.html`，点一下 **CH2 包络**，再点一次恢复。打开 `preview/app-ui.json`，可以看到这个布局的选择依据。
+Open **`review/index.html`** in a browser. The example runs offline with Python 3.10+ and its standard library. Choose a fresh output folder each time.
 
-| 简报字段 | 示波器示例 |
-| --- | --- |
-| `chosen_recipe` | 选中双通道示波器布局 `UI_REC_02_eda_telemetry_oscilloscope` |
-| `min_stage_ratio` | 桌面主工作区至少占 70%，包括读数、波形和操作区 |
-| `acceptance_checks` | 在 1440 和 1024 像素宽的视口复核主区宽度与可见面积 |
+| Check | Before | After |
+| --- | --- | --- |
+| [PPTX font size checker](scripts/gate_pptx_font_floor.py) | A 12 pt caption falls below the 14 pt minimum. | The caption is 18 pt. The smallest remaining text is 16 pt. |
+| [Video timeline validator](scripts/video_gate.py) | The second shot starts at 49 and skips frame 48. | Both shots cover all 96 frames at 24 fps. |
 
-一次 [浏览器实测](docs/gallery.md) 中，1024 像素宽的窗口给主工作区留了 856 像素，约占 **83.6%**。换成你的需求，可以单独生成一份简报。
+[Reproduce both failures](docs/review.md) · [Review the tests](tests/test_review.py) · [Browse releases](https://github.com/pcchbdhwu/designer/releases)
+
+## Install the agent skill
+
+Read [SKILL.md](SKILL.md) and the [tool boundaries](SECURITY.md) before installing. To list the skill before installation, run `npx skills add pcchbdhwu/designer --list`.
+
+In a fresh **Antigravity** project, run the following command.
 
 ```sh
-python -B scripts/select_recipe.py --mode poster --task "摄影展海报，人物向左走，右侧留给片名与展期"
+npx skills add pcchbdhwu/designer --agent antigravity --skill designer --copy
 ```
 
-## 交给 Agent 使用
-
-先读 [SKILL.md](SKILL.md)。在空白项目里用 [Skills CLI](https://github.com/vercel-labs/skills) 查看技能，再选择安装目标。已有同名技能时请用独立项目预览。
+For **Codex**, use this command instead.
 
 ```sh
-npx skills add pcchbdhwu/designer --list
-npx skills add pcchbdhwu/designer --skill designer --agent antigravity --copy
+npx skills add pcchbdhwu/designer --agent codex --skill designer --copy
 ```
 
-使用 Codex 时，把第二条命令里的 `--agent antigravity` 换成 `--agent codex`。手动安装时保留整个 `designer/` 目录和内部相对路径。宿主发现技能后，可以这样提要求。
+Have a local `designer` already? Try a separate project. To inspect a fixed revision before installation, follow the [manual setup guide](README.en.md). The entry point is bilingual. The original Antigravity field notes and most detailed references are in Chinese.
+
+## UI and web design
+
+<a href="assets/app-ui.png"><img src="assets/app-ui.png" width="49%" alt="Two simulated traces and a fixed control rail in a desktop oscilloscope"></a>
+<a href="assets/web-stage.png"><img src="assets/web-stage.png" width="49%" alt="A rotating crystal exhibit and its viewpoint controls"></a>
+
+In the workbench, the readings take priority. In the exhibit, the object leads and the controls follow. The same [preview script](examples/preview.py) produced both studies.
+
+Try this prompt in Antigravity. For Codex, invoke `$designer` with the same brief.
 
 ```text
-/designer 帮我改双通道示波器界面。请比较左侧固定控件和顶部折叠控件两种布局。
-在 1024 像素宽时保留两路波形和触发读数，分别说明收起了什么、为什么。
+/designer Compare a fixed sidebar with collapsible top controls for a two-channel
+oscilloscope. Keep both traces and the trigger value visible at 1024 px.
+Show what each layout hides and measure the space left for the work area.
 ```
 
-## 七种任务，七份简报
+[See the layout measurements](docs/gallery.md) · [Run all seven example briefs](README.en.md) · [Read the sample data](examples/briefs.json)
 
-七条工作流共用一套[设计原则](kernel/TASTE_INVARIANT_KERNEL.md)，分别设置检查项。示例会写出七份 `DESIGN_BRIEF.v2`，其中四份配有 HTML 样张。
+## Choose a design task
 
-| 任务 | 工作流 | 先看什么 | 示例产物 |
-| --- | --- | --- | --- |
-| 软件界面 | [app-ui](references/app-ui.md) | 窗口缩窄后还能读到哪些数据 | 简报、交互工作台 |
-| 平面海报 | [poster](references/poster.md) | 主体越过边界后，标题和日期是否清楚 | 简报 |
-| 展陈网页 | [web-stage](references/web-stage.md) | 视线能否从展品自然移向交互入口 | 简报、展台网页 |
-| 演示文稿 | [deck](references/deck-ppt.md) | 投影时能否一眼读清主题 | 简报、HTML 封面 |
-| 微信公众号 | [wechat](references/wechat.md) | 窄屏下的字阶与图文衔接 | 简报、图文样张 |
-| 视频剪辑 | [video-edit](references/video-edit.md) | 相邻镜头之间有没有空帧 | 简报 |
-| 参考图取舍 | [curate](references/ego-curation-loop.md) | 借哪张图的留白，舍弃哪张图的字形 | 含取舍记录的简报 |
+| Workflow | Use it for | Example output |
+| --- | --- | --- |
+| [UI/UX and frontend design](references/app-ui.md) | Responsive workbenches, controls and interface states | Brief and interactive HTML |
+| [Poster design](references/poster.md) | Print composition, title placement and layers | Composition brief |
+| [Exhibition websites](references/web-stage.md) | Visual hierarchy and interaction | Brief and interactive HTML |
+| [Presentation design](references/deck-ppt.md) | Slide hierarchy and PowerPoint typography | Brief and HTML cover |
+| [WeChat articles](references/wechat.md) | Mobile editorial layout | Brief and article study |
+| [Video editing](references/video-edit.md) | Cut timing, duration and evidence | Edit brief |
+| [Visual references](references/ego-curation-loop.md) | Separate layout and type choices from rejected ideas | Brief with decisions |
 
-## 公开版的范围
+The [selector](scripts/select_recipe.py) produces design briefs. The [renderer](craft/art_pipeline.py) makes four HTML studies with example data. The [review example](examples/review.py) uses a supplied slide and a timing specification. Creating a finished deck or video requires separate authoring and review.
 
-- [选择器](scripts/select_recipe.py) 根据任务查找[设计图谱](genome/GENOME_GRAPH_V3.json)。[打样脚本](craft/art_pipeline.py) 生成 HTML。[检查工具](docs/tools.md) 能复核网页布局、海报图层、PPTX 字号和视频时间轴。跑示例不会导出 PPTX 或成片。
-- [原生工作流](references/native-orchestration.md) 包含构图比较和独立评审。独立评审需要宿主支持，脚本生成简报后仍需看实际作品。
-- [审美分析](scripts/distill_taste.py) 是可选分支。仓库不附个人偏好包、私人素材、账号或本机采集工具。完整简报可能含本机路径，分享时可参考[七份简报摘要](examples/briefs.json)筛选字段。
+## Maintaining Designer
 
-[运行检查与依赖](docs/tools.md) · [测试用例](tests/test_designer_skill.py) · [Agent 导航](llms.txt)
+The [test suite](tests) covers routing, the slide and timeline checks, and the [26 visual rules](scripts/craft_rules.py). For a layout issue, include the smallest example and the viewport where it fails. Please remove private material and machine paths first.
+
+```sh
+python -B -m unittest discover -s tests -p "test_*.py" -v
+```
+
+[CI runs](https://github.com/pcchbdhwu/designer/actions/workflows/checks.yml) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Agent index](llms.txt)

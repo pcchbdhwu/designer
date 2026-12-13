@@ -1,0 +1,12 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Design review",
+      "description": "Compare UI and poster layouts, check PowerPoint typography, and catch gaps in a video timeline.",
+      "skills": [
+        "designer"
+      ]
+    }
+  ]
+}

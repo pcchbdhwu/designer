@@ -1,0 +1,44 @@
+name: Reproducible problem
+description: Report a problem with a workflow, sample or check. 可以用中文填写。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove personal paths, files, credentials and client details. For security concerns see [SECURITY.md](https://github.com/pcchbdhwu/designer/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Designer?
+      options:
+        - Install or skill discovery
+        - Interface or browser layout
+        - Posters
+        - Exhibition web pages
+        - Slides and PowerPoint
+        - WeChat articles
+        - Video editing
+        - Reference curation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version or commit and host
+      placeholder: v0.1.0, Python 3.13 on Linux
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Smallest steps or input that reproduce the issue
+      description: Add the relevant viewport, font size or frame range. A bundled example is ideal.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened and what did you expect?
+      description: Include a short, sanitized excerpt of the check result if relevant.
+    validations:
+      required: true

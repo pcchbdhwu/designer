@@ -1,6 +1,6 @@
 # 从简报到样张 · Designer gallery
 
-[中文](../README.md) · [English](../README.en.md) · [简报摘要 / Briefs](../examples/briefs.json) · [检查工具 / Checks](tools.md)
+[中文](../README.zh-CN.md) · [English](../README.md) · [简报摘要 / Briefs](../examples/briefs.json) · [检查工具 / Checks](tools.md)
 
 在仓库根目录运行以下命令。用浏览器打开 `preview` 下的 HTML 文件，旁边同名的 JSON 就是生成它时使用的设计简报。
 
@@ -9,6 +9,8 @@ Run the demo from the repository root with Python 3.10+ and a new output folder.
 ```sh
 python -B examples/preview.py --out-dir preview
 ```
+
+[Interactive slide and timeline review · 可交互的幻灯片与时间轴检查](review.md)
 
 ## 01 · 双通道示波器 / Waveform workbench
 
@@ -48,7 +50,7 @@ Switch between the two viewpoints to rotate the object while the text stays in p
 <a href="../assets/deck.png"><img src="../assets/deck.png" width="49%" alt="原始封面，副标题最末的面字和句号单独换行"></a>
 <a href="../assets/deck-reflow.png"><img src="../assets/deck-reflow.png" width="49%" alt="同一封面调整副标题行宽后，文字在一行内完整呈现"></a>
 
-左图是 `deck.html` 的原始封面。副标题换行后只剩「面。」。右图是一次手动调整。在样张副本中找到 `.slide-hero p`，把 `max-width: 24ch` 换成下面两行，保留其余样式。
+左图是早期样张，副标题换行后只剩「面。」。右图是当前 `deck.html` 的排版。生成器已经在 `.slide-hero p` 中把原先的 `max-width: 24ch` 替换为下面两行。
 
 ```css
 max-width: 16em;
@@ -57,7 +59,7 @@ text-wrap: balance;
 
 `ch` 以数字 0 的宽度计量，`em` 随当前字号缩放。这个例子里的 14 个中文字和标点有了足够的空间。在 1280、1440、1600、1920 像素宽的 16∶9 视口复测，副标题都在一行内。换成更长的文案或别的字体仍要复查。
 
-The original cover on the left strands a character and a period. The right image is a manual experiment. In a copy of the HTML, replace `max-width: 24ch` in `.slide-hero p` with the two lines above. The same caption fit on one line at all four tested widths. Recheck with your actual font and copy.
+The older cover on the left strands a character and a period. The current renderer uses the two lines above to keep this subtitle together, as shown on the right. The same caption fit on one line at all four tested widths. Recheck with your actual font and copy.
 
 ## 04 · 公众号图文 / WeChat article
 

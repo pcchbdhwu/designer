@@ -1,12 +1,14 @@
 # Designer
 
-> An Antigravity design skill for UI and web design, posters, presentation layouts, WeChat articles, video editing and reference selection. The skill is written in Chinese. The Python selector accepts English or Chinese task descriptions.
+> An Antigravity and Codex design skill for UI and web design, posters, presentation layouts, WeChat articles, video editing and reference selection. The entry point is bilingual. Detailed workflow notes are in Chinese. The Python selector accepts English or Chinese task descriptions.
 
 ## Start here
 
+- [Skills.sh listing](https://www.skills.sh/pcchbdhwu/designer/designer) — install and inspect this skill.
+- [Slide and timeline review](https://github.com/pcchbdhwu/designer/blob/main/docs/review.md) — reproduce a small caption and a one-frame gap.
 - [Skill instructions](https://raw.githubusercontent.com/pcchbdhwu/designer/main/SKILL.md) — workflow, mode selection and review criteria.
 - [English guide](https://github.com/pcchbdhwu/designer/blob/main/README.en.md) — project installation and offline preview.
-- [中文指南](https://github.com/pcchbdhwu/designer) — 示例、安装与适用范围。
+- [中文指南](https://github.com/pcchbdhwu/designer/blob/main/README.zh-CN.md) — 示例、安装与适用范围。
 - [Seven sample briefs](https://raw.githubusercontent.com/pcchbdhwu/designer/main/examples/briefs.json) — selected fields, reference paths and available previews.
 - [Screenshots and measurements](https://github.com/pcchbdhwu/designer/blob/main/docs/gallery.md) — a measured layout example and controls to try.
 - [MIT license](https://github.com/pcchbdhwu/designer/blob/main/LICENSE) — terms for the public skill.
