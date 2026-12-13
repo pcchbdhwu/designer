@@ -33,10 +33,11 @@ EMPIRICAL_RULES_V4_PATH = SKILL_ROOT / "minefield" / "AI_SLOP_EMPIRICAL_RULES_V4
 
 def load_empirical_rules_v4() -> dict[str, Any]:
     if not EMPIRICAL_RULES_V4_PATH.is_file():
-        return {"loaded": False, "rule_count": 0, "rule_ids": [], "sha256": None, "rules": []}
+        raise FileNotFoundError("Missing V4 catalog. Restore the complete Designer directory.")
     raw_bytes = EMPIRICAL_RULES_V4_PATH.read_bytes()
     data = json.loads(raw_bytes.decode("utf-8"))
-    rules = [r for r in (data.get("rules") or []) if isinstance(r, dict) and r.get("id")]
+    rules = data.get("rules")
+    validate_catalog(rules)
     return {
         "loaded": True,
         "schema_version": data.get("schema_version", "AI_SLOP_EMPIRICAL_RULES.v4"),
@@ -50,6 +51,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from gate_dom_geometry_v2 import parse_viewports, resolve_target_url  # noqa: E402
+from craft_rules import PREDICATES, validate_catalog  # noqa: E402
 
 SCALE_POLARITY_FLOORS = {
     "app-ui": 2.5,
@@ -169,23 +171,6 @@ def evaluate_v4_empirical_rules(
         "dataSourceVerified": bool(vp_audit["dataSourceVerified"]) if vp_audit.get("dataSourceVerified") is not None else True,
     }
 
-    safe_globals = {
-        "__builtins__": {
-            "bool": bool,
-            "int": int,
-            "float": float,
-            "len": len,
-            "sum": sum,
-            "min": min,
-            "max": max,
-            "abs": abs,
-            "True": True,
-            "False": False,
-            "None": None,
-        },
-        "re": re,
-    }
-
     blocking_hard_fails = {
         "SLOP_V4_GEN1_THREE_FOUR_EQUAL_CARD_GRID",
         "SLOP_V4_EMOJI_DECOR_AND_AI_BUZZWORD_COPY",
@@ -203,17 +188,12 @@ def evaluate_v4_empirical_rules(
         app_modes = rule.get("applicable_modes") or []
         if app_modes and mode not in app_modes:
             continue
-        pred = rule.get("oklch_or_dom_predicate") or {}
-        expr = str(pred.get("executable_expr") or "").strip()
-        if not rid or not expr:
-            continue
         evaluated_ids.append(rid)
         try:
-            matched = bool(eval(expr, safe_globals, env))  # noqa: S307
+            matched = PREDICATES[rid](env)
         except Exception as exc:
             err_entry = {
                 "rule_id": rid,
-                "expr": expr,
                 "error": f"{type(exc).__name__}: {exc}",
                 "viewport": vp_label,
                 "state": state_name,
@@ -725,7 +705,7 @@ def evaluate_craft_viewport(
             )
             break
 
-    # 6. Execute V4 Empirical Slop Rules by Rule ID (AI_SLOP_EMPIRICAL_RULES_V4.json)
+    # 6. Check the bundled predicates for this medium. The catalog supplies metadata.
     v4_viols, v4_eval_ids, v4_veto_ids, v4_adv_ids, v4_eval_errors = evaluate_v4_empirical_rules(
         vp_audit=vp_audit,
         mode=mode,
