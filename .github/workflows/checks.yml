@@ -1,0 +1,36 @@
+name: Designer checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Offline checks (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13']
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run unit and example regression tests
+        run: python -B -m unittest discover -s tests -p "test_*.py" -v
+      - name: Generate the seven briefs and four HTML studies
+        run: python -B examples/preview.py --out-dir "$RUNNER_TEMP/preview"
+      - name: Reproduce and correct a slide and a cut
+        run: python -B examples/review.py --out-dir "$RUNNER_TEMP/review"
