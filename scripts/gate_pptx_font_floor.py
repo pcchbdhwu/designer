@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import posixpath
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -20,8 +21,40 @@ from pathlib import Path
 NS = {
     "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
     "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
+    "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
 }
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def _ordered_slides(zf: zipfile.ZipFile) -> list[str]:
+    """Resolve PowerPoint's slide list to internal parts, excluding unlisted slides."""
+    names = set(zf.namelist())
+    main = "ppt/presentation.xml"
+    relationships = "ppt/_rels/presentation.xml.rels"
+    if main not in names and relationships not in names:
+        # Older tests and callers also supply bare slide XML archives.
+        parts = (n for n in names if re.fullmatch(r"ppt/slides/slide\d+\.xml", n))
+        return sorted(parts, key=lambda n: int(re.search(r"\d+", n).group()))
+
+    slides = ET.fromstring(zf.read(main)).findall("./p:sldIdLst/p:sldId", NS)
+    if not slides:
+        return []
+
+    targets = {}
+    for rel in ET.fromstring(zf.read(relationships)):
+        if rel.get("Type") != NS["r"] + "/slide" or rel.get("TargetMode", "Internal") != "Internal":
+            continue
+        rid = rel.attrib["Id"]
+        if rid in targets:
+            raise ValueError("Duplicate slide relationship")
+        part = posixpath.normpath(posixpath.join("ppt", rel.attrib["Target"])).lstrip("/")
+        targets[rid] = part
+
+    rel_id = "{" + NS["r"] + "}id"
+    ordered = [targets[slide.attrib[rel_id]] for slide in slides]
+    if any(part not in names or not part.startswith("ppt/slides/") for part in ordered):
+        raise ValueError("Missing or invalid slide part")
+    return ordered
 
 
 def audit_pptx(pptx_path: Path, body_floor_pt: float = 16.0, min_caption_pt: float = 14.0) -> dict:
@@ -29,11 +62,15 @@ def audit_pptx(pptx_path: Path, body_floor_pt: float = 16.0, min_caption_pt: flo
     slides_report: list[dict] = []
 
     with zipfile.ZipFile(pptx_path, "r") as zf:
-        slide_names = sorted(
-            [n for n in zf.namelist() if re.match(r"^ppt/slides/slide\d+\.xml$", n)],
-            key=lambda s: int(re.search(r"(\d+)", s).group(1)),
-        )
-        if not slide_names:
+        try:
+            slide_names = _ordered_slides(zf)
+        except (KeyError, ValueError, ET.ParseError):
+            slide_names = []
+            violations.append({
+                "code": "PPTX_SLIDE_ORDER_UNRESOLVED",
+                "message": "Could not resolve the slide order. Check the presentation and its slide relationships.",
+            })
+        if not slide_names and not violations:
             violations.append({"code": "PPTX_NO_SLIDES"})
         for idx, sname in enumerate(slide_names, start=1):
             root = ET.fromstring(zf.read(sname))

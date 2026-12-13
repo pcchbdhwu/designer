@@ -1,5 +1,9 @@
 # Designer changes
 
+## Unreleased
+
+- The [PowerPoint checker](scripts/gate_pptx_font_floor.py) now follows presentation order. Adding a cover moves the original slide’s warnings to page 2. [Reproduce the issue](docs/review.md#check-a-deck-after-reordering-slides).
+
 ## v0.1.0 · Public preview
 
 This first tagged preview packages the seven Antigravity design workflows with local examples and checks.

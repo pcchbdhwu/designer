@@ -31,6 +31,18 @@ The [editable fixture](../examples/fixtures/crest.pptx) has a 12 pt caption. The
 
 The checker reads sizes set on text runs and paragraph defaults in slide shapes. It flags sizes below 14 pt, uses a 16 pt threshold for paragraphs of at least eight characters and checks a Chinese character budget. It reports unresolved inherited sizes. Inspect text in images, charts, tables and master layouts separately. Check line breaks on the target display.
 
+#### Check a deck after reordering slides
+
+On the main branch, the checker follows the slide list in `ppt/presentation.xml`. In v0.1.0 it sorted file names, so inserting a new cover could leave the 12 pt caption on slide 2 while the report still pointed to slide 1.
+
+To try it, open a copy of `review/before.pptx`. Insert a title slide at the front with its text set to 17 pt. Save and check that file. Look for `PPTX_FONT_BELOW_ABSOLUTE_FLOOR` on **slide 2**. Some editors renumber the files on save. The [regression test](../tests/test_slide_order.py) keeps the two parts in reverse order so the check is repeatable.
+
+```sh
+python -B -m unittest discover -s tests -p "test_slide_order.py" -v
+```
+
+The first slide in the presentation gets the cover character limit. Unlisted slide files are ignored. If a slide reference cannot be resolved, the check reports `PPTX_SLIDE_ORDER_UNRESOLVED` and leaves the list of measurements empty.
+
 ### Check the cut
 
 The first command returns **1** with `cuts[1]: gap at frame 48`. The second returns **0** with 96 frames and two cuts.
@@ -49,3 +61,5 @@ The example writes a summary in `review/results.json`. The summary records the m
 ## 中文复核提示
 
 在新目录生成示例，浏览器中切换前后两版。两条 `before` 命令都应该返回 1，代表检测到了故意保留的问题。两条 `after` 命令都应该返回 0。示例里的波形是为讲解剪辑制作的图形，时间轴没有绑定实际影片。
+
+在 `review/before.pptx` 的副本最前面插入一张 17 磅标题页再检查。原来的 12 磅说明应出现在第 2 页。v0.1.0 按文件名排序，可能仍报第 1 页。主分支改为读取演示顺序，封面的字数限制也随之移动。如出现 `PPTX_SLIDE_ORDER_UNRESOLVED`，请先检查文件中的幻灯片引用。
